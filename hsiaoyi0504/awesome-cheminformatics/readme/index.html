@@ -16,20 +16,100 @@
     <meta property="og:title" content="Awesome Cheminformatics Overview" />
     <meta property="og:description" content="A curated list of Cheminformatics libraries and software." />
     <meta property="og:site_name" content="Track Awesome List" />
+    <script>
+      // Apply theme BEFORE any CSS loads to prevent flash
+      (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        const html = document.documentElement;
+        
+        if (theme === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+          html.setAttribute('data-color-mode', 'dark');
+          // Force dark background immediately
+          html.style.backgroundColor = '#0d1117';
+          document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.backgroundColor = '#0d1117';
+          });
+        } else {
+          html.setAttribute('data-color-mode', 'light');
+        }
+      })();
+    </script>
     <style>
+      /* Light mode variables */
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #24292f;
+        --toggle-bg: #f6f8fa;
+        --toggle-border: #d0d7de;
+      }
+      
+      /* Dark mode variables */
+      [data-theme="dark"] {
+        --bg-color: #0d1117;
+        --text-color: #c9d1d9;
+        --toggle-bg: #21262d;
+        --toggle-border: #30363d;
+      }
+      
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-color) !important;
+        color: var(--text-color);
+      }
+      
       main {
         max-width: 1024px;
         margin: 0 auto;
-        padding: 0 0.5em;
+        padding: 1em 0.5em 0 0.5em;
+        min-height: 100vh;
+        background-color: var(--bg-color) !important;
       }
+      
+      /* Force dark backgrounds on markdown-body */
+      [data-theme="dark"] .markdown-body {
+        background-color: #0d1117 !important;
+        color: #c9d1d9;
+      }
+      
+      /* Toggle switch styles */
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: var(--toggle-bg);
+        border: 1px solid var(--toggle-border);
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      
+      .theme-toggle:hover {
+        opacity: 0.8;
+      }
+      
+      .theme-toggle:active {
+        transform: scale(0.95);
+      }
+      
       :root,[data-color-mode=light][data-light-theme=light],[data-color-mode=dark][data-dark-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}@media (prefers-color-scheme:light){[data-color-mode=auto][data-light-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}}@media (prefers-color-scheme:dark){[data-color-mode=auto][data-dark-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}}[data-color-mode=light][data-light-theme=dark],[data-color-mode=dark][data-dark-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}@media (prefers-color-scheme:light){[data-color-mode=auto][data-light-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}}@media (prefers-color-scheme:dark){[data-color-mode=auto][data-dark-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}}.markdown-body{word-wrap:break-word;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;font-size:16px;line-height:1.5}.markdown-body:before{content:"";display:table}.markdown-body:after{clear:both;content:"";display:table}.markdown-body>:first-child{margin-top:0!important}.markdown-body>:last-child{margin-bottom:0!important}.markdown-body a:not([href]){color:inherit;text-decoration:none}.markdown-body .absent{color:var(--color-danger-fg)}.markdown-body .anchor{float:left;margin-left:-20px;padding-right:4px;line-height:1}.markdown-body .anchor:focus{outline:none}.markdown-body p,.markdown-body blockquote,.markdown-body ul,.markdown-body ol,.markdown-body dl,.markdown-body table,.markdown-body pre,.markdown-body details{margin-top:0;margin-bottom:16px}.markdown-body hr{height:.25em;background-color:var(--color-border-default);border:0;margin:24px 0;padding:0}.markdown-body blockquote{color:var(--color-fg-muted);border-left:.25em solid var(--color-border-default);padding:0 1em}.markdown-body blockquote>:first-child{margin-top:0}.markdown-body blockquote>:last-child{margin-bottom:0}.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{margin-top:24px;margin-bottom:16px;font-weight:600;line-height:1.25}.markdown-body h1 .octicon-link,.markdown-body h2 .octicon-link,.markdown-body h3 .octicon-link,.markdown-body h4 .octicon-link,.markdown-body h5 .octicon-link,.markdown-body h6 .octicon-link{color:var(--color-fg-default);vertical-align:middle;visibility:hidden}.markdown-body h1:hover .anchor,.markdown-body h2:hover .anchor,.markdown-body h3:hover .anchor,.markdown-body h4:hover .anchor,.markdown-body h5:hover .anchor,.markdown-body h6:hover .anchor{text-decoration:none}.markdown-body h1:hover .anchor .octicon-link,.markdown-body h2:hover .anchor .octicon-link,.markdown-body h3:hover .anchor .octicon-link,.markdown-body h4:hover .anchor .octicon-link,.markdown-body h5:hover .anchor .octicon-link,.markdown-body h6:hover .anchor .octicon-link{visibility:visible}.markdown-body h1 tt,.markdown-body h1 code,.markdown-body h2 tt,.markdown-body h2 code,.markdown-body h3 tt,.markdown-body h3 code,.markdown-body h4 tt,.markdown-body h4 code,.markdown-body h5 tt,.markdown-body h5 code,.markdown-body h6 tt,.markdown-body h6 code{font-size:inherit;padding:0 .2em}.markdown-body h1{border-bottom:1px solid var(--color-border-muted);padding-bottom:.3em;font-size:2em}.markdown-body h2{border-bottom:1px solid var(--color-border-muted);padding-bottom:.3em;font-size:1.5em}.markdown-body h3{font-size:1.25em}.markdown-body h4{font-size:1em}.markdown-body h5{font-size:.875em}.markdown-body h6{color:var(--color-fg-muted);font-size:.85em}.markdown-body summary h1,.markdown-body summary h2,.markdown-body summary h3,.markdown-body summary h4,.markdown-body summary h5,.markdown-body summary h6{display:inline-block}.markdown-body summary h1 .anchor,.markdown-body summary h2 .anchor,.markdown-body summary h3 .anchor,.markdown-body summary h4 .anchor,.markdown-body summary h5 .anchor,.markdown-body summary h6 .anchor{margin-left:-40px}.markdown-body summary h1,.markdown-body summary h2{border-bottom:0;padding-bottom:0}.markdown-body ul,.markdown-body ol{padding-left:2em}.markdown-body ul.no-list,.markdown-body ol.no-list{padding:0;list-style-type:none}.markdown-body ol[type="1"]{list-style-type:decimal}.markdown-body ol[type=a]{list-style-type:lower-alpha}.markdown-body ol[type=i]{list-style-type:lower-roman}.markdown-body div>ol:not([type]){list-style-type:decimal}.markdown-body ul ul,.markdown-body ul ol,.markdown-body ol ol,.markdown-body ol ul{margin-top:0;margin-bottom:0}.markdown-body li>p{margin-top:16px}.markdown-body li+li{margin-top:.25em}.markdown-body dl{padding:0}.markdown-body dl dt{margin-top:16px;padding:0;font-size:1em;font-style:italic;font-weight:600}.markdown-body dl dd{margin-bottom:16px;padding:0 16px}.markdown-body table{width:100%;width:-webkit-max-content;width:-webkit-max-content;width:max-content;max-width:100%;display:block;overflow:auto}.markdown-body table th{font-weight:600}.markdown-body table th,.markdown-body table td{border:1px solid var(--color-border-default);padding:6px 13px}.markdown-body table tr{background-color:var(--color-canvas-default);border-top:1px solid var(--color-border-muted)}.markdown-body table tr:nth-child(2n){background-color:var(--color-canvas-subtle)}.markdown-body table img{background-color:rgba(0,0,0,0)}.markdown-body img{max-width:100%;box-sizing:content-box;background-color:var(--color-canvas-default)}.markdown-body img[align=right]{padding-left:20px}.markdown-body img[align=left]{padding-right:20px}.markdown-body .emoji{max-width:none;vertical-align:text-top;background-color:rgba(0,0,0,0)}.markdown-body span.frame{display:block;overflow:hidden}.markdown-body span.frame>span{float:left;width:auto;border:1px solid var(--color-border-default);margin:13px 0 0;padding:7px;display:block;overflow:hidden}.markdown-body span.frame span img{float:left;display:block}.markdown-body span.frame span span{clear:both;color:var(--color-fg-default);padding:5px 0 0;display:block}.markdown-body span.align-center{clear:both;display:block;overflow:hidden}.markdown-body span.align-center>span{text-align:center;margin:13px auto 0;display:block;overflow:hidden}.markdown-body span.align-center span img{text-align:center;margin:0 auto}.markdown-body span.align-right{clear:both;display:block;overflow:hidden}.markdown-body span.align-right>span{text-align:right;margin:13px 0 0;display:block;overflow:hidden}.markdown-body span.align-right span img{text-align:right;margin:0}.markdown-body span.float-left{float:left;margin-right:13px;display:block;overflow:hidden}.markdown-body span.float-left span{margin:13px 0 0}.markdown-body span.float-right{float:right;margin-left:13px;display:block;overflow:hidden}.markdown-body span.float-right>span{text-align:right;margin:13px auto 0;display:block;overflow:hidden}.markdown-body code,.markdown-body tt{background-color:var(--color-neutral-muted);border-radius:6px;margin:0;padding:.2em .4em;font-size:85%}.markdown-body code br,.markdown-body tt br{display:none}.markdown-body del code{-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}.markdown-body samp{font-size:85%}.markdown-body pre{word-wrap:normal}.markdown-body pre code{font-size:100%}.markdown-body pre>code{word-break:normal;white-space:pre;background:0 0;border:0;margin:0;padding:0}.markdown-body .highlight{margin-bottom:16px}.markdown-body .highlight pre{word-break:normal;margin-bottom:0}.markdown-body .highlight pre,.markdown-body pre{background-color:var(--color-canvas-subtle);border-radius:6px;padding:16px;font-size:85%;line-height:1.45;overflow:auto}.markdown-body pre code,.markdown-body pre tt{max-width:auto;line-height:inherit;word-wrap:normal;background-color:rgba(0,0,0,0);border:0;margin:0;padding:0;display:inline;overflow:visible}.markdown-body .csv-data td,.markdown-body .csv-data th{text-align:left;white-space:nowrap;padding:5px;font-size:12px;line-height:1;overflow:hidden}.markdown-body .csv-data .blob-num{text-align:right;background:var(--color-canvas-default);border:0;padding:10px 8px 9px}.markdown-body .csv-data tr{border-top:0}.markdown-body .csv-data th{background:var(--color-canvas-subtle);border-top:0;font-weight:600}.markdown-body [data-footnote-ref]:before{content:"["}.markdown-body [data-footnote-ref]:after{content:"]"}.markdown-body .footnotes{color:var(--color-fg-muted);border-top:1px solid var(--color-border-default);font-size:12px}.markdown-body .footnotes ol{padding-left:16px}.markdown-body .footnotes li{position:relative}.markdown-body .footnotes li:target:before{pointer-events:none;content:"";border:2px solid var(--color-accent-emphasis);border-radius:6px;position:absolute;top:-8px;bottom:-8px;left:-24px;right:-8px}.markdown-body .footnotes li:target{color:var(--color-fg-default)}.markdown-body .footnotes .data-footnote-backref g-emoji{font-family:monospace}.markdown-body{background-color:var(--color-canvas-default);color:var(--color-fg-default)}.markdown-body a{color:var(--color-accent-fg);text-decoration:none}.markdown-body a:hover{text-decoration:underline}.markdown-body iframe{background-color:#fff;border:0;margin-bottom:16px}.markdown-body svg.octicon{fill:currentColor}.markdown-body .anchor>.octicon{display:inline}.markdown-body .highlight .token.keyword,.gfm-highlight .token.keyword{color:var(--color-prettylights-syntax-keyword)}.markdown-body .highlight .token.tag .token.class-name,.markdown-body .highlight .token.tag .token.script .token.punctuation,.gfm-highlight .token.tag .token.class-name,.gfm-highlight .token.tag .token.script .token.punctuation{color:var(--color-prettylights-syntax-storage-modifier-import)}.markdown-body .highlight .token.operator,.markdown-body .highlight .token.number,.markdown-body .highlight .token.boolean,.markdown-body .highlight .token.tag .token.punctuation,.markdown-body .highlight .token.tag .token.script .token.script-punctuation,.markdown-body .highlight .token.tag .token.attr-name,.gfm-highlight .token.operator,.gfm-highlight .token.number,.gfm-highlight .token.boolean,.gfm-highlight .token.tag .token.punctuation,.gfm-highlight .token.tag .token.script .token.script-punctuation,.gfm-highlight .token.tag .token.attr-name{color:var(--color-prettylights-syntax-constant)}.markdown-body .highlight .token.function,.gfm-highlight .token.function{color:var(--color-prettylights-syntax-entity)}.markdown-body .highlight .token.string,.gfm-highlight .token.string{color:var(--color-prettylights-syntax-string)}.markdown-body .highlight .token.comment,.gfm-highlight .token.comment{color:var(--color-prettylights-syntax-comment)}.markdown-body .highlight .token.class-name,.gfm-highlight .token.class-name{color:var(--color-prettylights-syntax-variable)}.markdown-body .highlight .token.regex,.gfm-highlight .token.regex{color:var(--color-prettylights-syntax-string)}.markdown-body .highlight .token.regex .regex-delimiter,.gfm-highlight .token.regex .regex-delimiter{color:var(--color-prettylights-syntax-constant)}.markdown-body .highlight .token.tag .token.tag,.markdown-body .highlight .token.property,.gfm-highlight .token.tag .token.tag,.gfm-highlight .token.property{color:var(--color-prettylights-syntax-entity-tag)}
     </style>
   </head>
   <body>
-    <main data-color-mode="light" data-light-theme="light" data-dark-theme="dark" class="markdown-body">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+      <span class="theme-icon">🌙</span>
+    </button>
+    
+    <main data-light-theme="light" data-dark-theme="dark" class="markdown-body">
       <h1>Awesome Cheminformatics Overview</h1>
 <p>A curated list of Cheminformatics libraries and software.</p>
-<p><a href="/">🏠 Home</a><span> · </span><a href="https://www.trackawesomelist.com/hsiaoyi0504/awesome-cheminformatics/rss.xml">🔥 Feed</a><span> · </span><a href="https://trackawesomelist.us17.list-manage.com/subscribe?u=d2f0117aa829c83a63ec63c2f&id=36a103854c">📮 Subscribe</a><span> · </span><a href="https://github.com/sponsors/theowenyoung">❤️  Sponsor</a><span> · </span><a href="https://github.com/hsiaoyi0504/awesome-cheminformatics">😺 hsiaoyi0504/awesome-cheminformatics</a><span> · </span><span>⭐ 758</span><span> · </span><span>🏷️ Miscellaneous</span></p>
+<p><a href="/">🏠 Home</a><span> · </span><a href="https://www.trackawesomelist.com/hsiaoyi0504/awesome-cheminformatics/rss.xml">🔥 Feed</a><span> · </span><a href="https://trackawesomelist.us17.list-manage.com/subscribe?u=d2f0117aa829c83a63ec63c2f&id=36a103854c">📮 Subscribe</a><span> · </span><a href="https://github.com/sponsors/theowenyoung">❤️  Sponsor</a><span> · </span><a href="https://github.com/hsiaoyi0504/awesome-cheminformatics">😺 hsiaoyi0504/awesome-cheminformatics</a><span> · </span><span>⭐ 899</span><span> · </span><span>🏷️ Miscellaneous</span></p>
 <p><span>[ </span><a href="/hsiaoyi0504/awesome-cheminformatics/">Daily</a><span> / </span><a href="/hsiaoyi0504/awesome-cheminformatics/week/">Weekly</a><span> / </span><span>Overview</span><span> ]</span></p>
 <h1 id="awesome-cheminformatics-awesome"><a class="anchor" aria-hidden="true" tabindex="-1" href="#awesome-cheminformatics-awesome"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Awesome Cheminformatics <a href="https://awesome.re" rel="noopener noreferrer"><img src="https://awesome.re/badge.svg" alt="Awesome" /></a></h1><blockquote>
 <p>Cheminformatics (also known as chemoinformatics, chemioinformatics and chemical informatics) is the use of computer and informational techniques applied to a range of problems in the field of chemistry.— <a href="https://en.wikipedia.org/wiki/Cheminformatics" rel="noopener noreferrer">Wikipedia</a></p>
@@ -88,101 +168,102 @@
 <p><a id="app-virtual"></a></p>
 <h3 id="virtual-machine"><a class="anchor" aria-hidden="true" tabindex="-1" href="#virtual-machine"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Virtual Machine</h3><ul>
 <li><a href="http://chembl.blogspot.com/2015/07/mychembl-20-has-landed.html" rel="noopener noreferrer">myChEMBL</a> - A version of ChEMBL built using Open Source software (Ubuntu, PostgreSQL, RDKit)</li>
-<li><a href="https://github.com/3D-e-Chem/3D-e-Chem-VM" rel="noopener noreferrer">3D e-Chem Virtual Machine</a> - Virtual machine with all software and sample data to run 3D-e-Chem Knime workflows</li>
+<li><a href="https://github.com/3D-e-Chem/3D-e-Chem-VM" rel="noopener noreferrer">3D e-Chem Virtual Machine (⭐17)</a> - Virtual machine with all software and sample data to run 3D-e-Chem Knime workflows</li>
 </ul>
 <h2 id="libraries"><a class="anchor" aria-hidden="true" tabindex="-1" href="#libraries"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Libraries</h2><p><a id="lib-general"></a></p>
 <h3 id="general-purpose"><a class="anchor" aria-hidden="true" tabindex="-1" href="#general-purpose"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>General Purpose</h3><ul>
 <li><a href="http://www.rdkit.org/" rel="noopener noreferrer">RDKit</a> - Collection of cheminformatics and machine-learning software written in C++ and Python.</li>
-<li><a href="https://github.com/epam/Indigo" rel="noopener noreferrer">Indigo</a> - Universal molecular toolkit that can be used for molecular fingerprinting, substructure search, and molecular visualization written in C++ package, with Java, C#, and Python wrappers.</li>
+<li><a href="https://github.com/epam/Indigo" rel="noopener noreferrer">Indigo (⭐415)</a> - Universal molecular toolkit that can be used for molecular fingerprinting, substructure search, and molecular visualization written in C++ package, with Java, C#, and Python wrappers.</li>
 <li><a href="https://sourceforge.net/projects/cdk/" rel="noopener noreferrer">CDK (Chemistry Development Kit)</a> - Algorithms for structural chemo- and bioinformatics, implemented in Java.</li>
 <li><a href="https://www.bioconductor.org/packages/release/bioc/vignettes/ChemmineR/inst/doc/ChemmineR.html" rel="noopener noreferrer">ChemmineR</a> - Cheminformatics package for analyzing drug-like small molecule data in R.</li>
-<li><a href="https://github.com/bjodah/chempy" rel="noopener noreferrer">ChemPy</a> - A Python package useful for chemistry (mainly physical/inorganic/analytical chemistry)</li>
-<li><a href="https://github.com/mojaie/MolecularGraph.jl" rel="noopener noreferrer">MolecularGraph.jl</a> - A graph-based molecule modeling and chemoinformatics analysis toolkit fully implemented in Julia</li>
-<li><a href="https://github.com/datamol-org/datamol" rel="noopener noreferrer">datamol</a>: - Molecular Manipulation Made Easy. A light wrapper build on top of RDKit.</li>
-<li><a href="https://github.com/cimm-kzn/CGRtools" rel="noopener noreferrer">CGRtools</a> - Toolkit for processing molecules, reactions and condensed graphs of reactions. Can be used for chemical standardization, MCS search, tautomers generation with backward compatibility to RDKit and NetworkX.</li>
+<li><a href="https://github.com/bjodah/chempy" rel="noopener noreferrer">ChemPy (⭐660)</a> - A Python package useful for chemistry (mainly physical/inorganic/analytical chemistry)</li>
+<li><a href="https://github.com/mojaie/MolecularGraph.jl" rel="noopener noreferrer">MolecularGraph.jl (⭐233)</a> - A graph-based molecule modeling and chemoinformatics analysis toolkit fully implemented in Julia</li>
+<li><a href="https://github.com/datamol-org/datamol" rel="noopener noreferrer">datamol (⭐560)</a>: - Molecular Manipulation Made Easy. A light wrapper build on top of RDKit.</li>
+<li><a href="https://github.com/cimm-kzn/CGRtools" rel="noopener noreferrer">CGRtools (⭐53)</a> - Toolkit for processing molecules, reactions and condensed graphs of reactions. Can be used for chemical standardization, MCS search, tautomers generation with backward compatibility to RDKit and NetworkX.</li>
 </ul>
 <p><a id="lib-format"></a></p>
 <h3 id="format-checking"><a class="anchor" aria-hidden="true" tabindex="-1" href="#format-checking"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Format Checking</h3><ul>
-<li><a href="https://github.com/chembl/ChEMBL_Structure_Pipeline" rel="noopener noreferrer">ChEMBL_Structure_Pipeline (formerly standardiser)</a> - Tool designed to provide a simple way of standardising molecules as a prelude to e.g. molecular modelling exercises.</li>
-<li><a href="https://github.com/mcs07/MolVS" rel="noopener noreferrer">MolVS</a> - Molecule validation and standardization based on <a href="http://www.rdkit.org/" rel="noopener noreferrer">RDKit</a>.</li>
-<li><a href="https://github.com/PatWalters/rd_filters" rel="noopener noreferrer">rd_filters</a> - A script to run structural alerts using the RDKit and ChEMBL</li>
-<li><a href="https://github.com/haddocking/pdb-tools" rel="noopener noreferrer">pdb-tools</a> - A swiss army knife for manipulating and editing PDB files.</li>
+<li><a href="https://github.com/chembl/ChEMBL_Structure_Pipeline" rel="noopener noreferrer">ChEMBL_Structure_Pipeline (formerly standardiser) (⭐251)</a> - Tool designed to provide a simple way of standardising molecules as a prelude to e.g. molecular modelling exercises.</li>
+<li><a href="https://github.com/mcs07/MolVS" rel="noopener noreferrer">MolVS (⭐189)</a> - Molecule validation and standardization based on <a href="http://www.rdkit.org/" rel="noopener noreferrer">RDKit</a>.</li>
+<li><a href="https://github.com/PatWalters/rd_filters" rel="noopener noreferrer">rd_filters (⭐175)</a> - A script to run structural alerts using the RDKit and ChEMBL</li>
+<li><a href="https://github.com/haddocking/pdb-tools" rel="noopener noreferrer">pdb-tools (⭐463)</a> - A swiss army knife for manipulating and editing PDB files.</li>
 </ul>
 <p><a id="lib-visualization"></a></p>
 <h3 id="visualization-1"><a class="anchor" aria-hidden="true" tabindex="-1" href="#visualization-1"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Visualization</h3><ul>
 <li><a href="http://partridgejiang.github.io/Kekule.js/" rel="noopener noreferrer">Kekule.js</a> - Front-end JavaScript library for providing the ability to represent, draw, edit, compare and search molecule structures on web browsers.</li>
-<li><a href="https://github.com/3dmol/3Dmol.js" rel="noopener noreferrer">3Dmol.js</a> - An object-oriented, webGL based JavaScript library for online molecular visualization.</li>
-<li><a href="https://github.com/JChemPaint/jchempaint" rel="noopener noreferrer">JChemPaint</a> - Chemical 2D structure editor application/applet based on the <a href="https://sourceforge.net/projects/cdk/" rel="noopener noreferrer">Chemistry Development Kit</a>.</li>
-<li><a href="https://github.com/EBjerrum/rdeditor" rel="noopener noreferrer">rdeditor</a> - Simple RDKit molecule editor GUI using PySide.</li>
+<li><a href="https://github.com/3dmol/3Dmol.js" rel="noopener noreferrer">3Dmol.js (⭐1k)</a> - An object-oriented, webGL based JavaScript library for online molecular visualization.</li>
+<li><a href="https://github.com/JChemPaint/jchempaint" rel="noopener noreferrer">JChemPaint (⭐150)</a> - Chemical 2D structure editor application/applet based on the <a href="https://sourceforge.net/projects/cdk/" rel="noopener noreferrer">Chemistry Development Kit</a>.</li>
+<li><a href="https://github.com/EBjerrum/rdeditor" rel="noopener noreferrer">rdeditor (⭐181)</a> - Simple RDKit molecule editor GUI using PySide.</li>
 <li><a href="http://nglviewer.org/nglview/latest/" rel="noopener noreferrer">nglviewer</a> - Interactive molecular graphics for Jupyter notebooks.</li>
 <li><a href="https://www.npmjs.com/package/@rdkit/rdkit" rel="noopener noreferrer">RDKit.js</a> - Official JavaScript distribution of cheminformatics functionality from the RDKit - a C++ library for cheminformatics.</li>
 </ul>
 <p><a id="lib-des"></a></p>
 <h3 id="molecular-descriptors"><a class="anchor" aria-hidden="true" tabindex="-1" href="#molecular-descriptors"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Molecular Descriptors</h3><ul>
-<li><a href="https://github.com/mordred-descriptor/mordred" rel="noopener noreferrer">mordred</a> - Molecular descriptor calculator based on <a href="http://www.rdkit.org/" rel="noopener noreferrer">RDKit</a>.</li>
-<li><a href="https://github.com/bp-kelley/descriptastorus" rel="noopener noreferrer">DescriptaStorus</a> - Descriptor computation(chemistry) and (optional) storage for machine learning.</li>
-<li><a href="https://github.com/samoturk/mol2vec" rel="noopener noreferrer">mol2vec</a> - Vector representations of molecular substructures.</li>
+<li><a href="https://github.com/mordred-descriptor/mordred" rel="noopener noreferrer">mordred (⭐487)</a> - Molecular descriptor calculator based on <a href="http://www.rdkit.org/" rel="noopener noreferrer">RDKit</a>.</li>
+<li><a href="https://github.com/bp-kelley/descriptastorus" rel="noopener noreferrer">DescriptaStorus (⭐284)</a> - Descriptor computation(chemistry) and (optional) storage for machine learning.</li>
+<li><a href="https://github.com/samoturk/mol2vec" rel="noopener noreferrer">mol2vec (⭐294)</a> - Vector representations of molecular substructures.</li>
 <li><a href="http://silicos-it.be.s3-website-eu-west-1.amazonaws.com/software/align-it/1.0.4/align-it.html#alignit-generating-pharmacophore-points" rel="noopener noreferrer">Align-it</a> - Align molecules according their pharmacophores.</li>
 <li><a href="https://nanx.me/Rcpi/index.html" rel="noopener noreferrer">Rcpi</a> - R/Bioconductor package to generate various descriptors of proteins, compounds and their interactions.</li>
 </ul>
 <p><a id="lib-ml"></a></p>
 <h3 id="machine-learning"><a class="anchor" aria-hidden="true" tabindex="-1" href="#machine-learning"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Machine Learning</h3><ul>
-<li><a href="https://github.com/deepchem/deepchem" rel="noopener noreferrer">DeepChem</a> - Deep learning library for Chemistry based on Tensorflow</li>
-<li><a href="https://github.com/chemprop/chemprop" rel="noopener noreferrer">Chemprop</a> - Directed message passing neural networks for property prediction of molecules and reactions with uncertainty and interpretation.</li>
-<li><a href="https://github.com/hachmannlab/chemml" rel="noopener noreferrer">ChemML</a> - ChemML is a machine learning and informatics program suite for the analysis, mining, and modeling of chemical and materials data. (based on Tensorflow)</li>
+<li><a href="https://github.com/deepchem/deepchem" rel="noopener noreferrer">DeepChem (⭐7.2k)</a> - Deep learning library for Chemistry based on Tensorflow</li>
+<li><a href="https://github.com/chemprop/chemprop" rel="noopener noreferrer">Chemprop (⭐2.5k)</a> - Directed message passing neural networks for property prediction of molecules and reactions with uncertainty and interpretation.</li>
+<li><a href="https://github.com/hachmannlab/chemml" rel="noopener noreferrer">ChemML (⭐180)</a> - ChemML is a machine learning and informatics program suite for the analysis, mining, and modeling of chemical and materials data. (based on Tensorflow)</li>
 <li><a href="https://github.com/Oloren-AI/olorenchemengine" rel="noopener noreferrer">olorenchemengine</a> - Molecular property prediction with unified API for diverse models and respresentations,
 with integrated uncertainty quantification, interpretability, and hyperparameter/architecture tuning.</li>
-<li><a href="https://github.com/Mariewelt/OpenChem" rel="noopener noreferrer">OpenChem</a> - OpenChem is a deep learning toolkit for Computational Chemistry with PyTorch backend.</li>
-<li><a href="https://github.com/awslabs/dgl-lifesci" rel="noopener noreferrer">DGL-LifeSci</a> - DGL-LifeSci is a <a href="https://www.dgl.ai/" rel="noopener noreferrer">DGL</a>-based package for various applications in life science with graph neural network.</li>
-<li><a href="https://github.com/pfnet-research/chainer-chemistry" rel="noopener noreferrer">chainer-chemistry</a> - A Library for Deep Learning in Biology and Chemistry.</li>
+<li><a href="https://github.com/Mariewelt/OpenChem" rel="noopener noreferrer">OpenChem (⭐765)</a> - OpenChem is a deep learning toolkit for Computational Chemistry with PyTorch backend.</li>
+<li><a href="https://github.com/awslabs/dgl-lifesci" rel="noopener noreferrer">DGL-LifeSci (⭐812)</a> - DGL-LifeSci is a <a href="https://www.dgl.ai/" rel="noopener noreferrer">DGL</a>-based package for various applications in life science with graph neural network.</li>
+<li><a href="https://github.com/pfnet-research/chainer-chemistry" rel="noopener noreferrer">chainer-chemistry (⭐716)</a> - A Library for Deep Learning in Biology and Chemistry.</li>
 <li><a href="https://pytorch-geometric.readthedocs.io/en/latest/" rel="noopener noreferrer">pytorch-geometric</a> - A PyTorch library provides implementation of many graph convolution algorithms.</li>
-<li><a href="https://github.com/jrash/ChemModLab" rel="noopener noreferrer">chemmodlab</a> - A Cheminformatics Modeling Laboratory for Fitting and Assessing Machine Learning Models in R.</li>
-<li><a href="https://github.com/sustainable-processes/summit" rel="noopener noreferrer">Summit</a> - A python package for optimizing chemical reactions using machine learning (contains 10 algorithms + several benchmarks).</li>
+<li><a href="https://github.com/jrash/ChemModLab" rel="noopener noreferrer">chemmodlab (⭐18)</a> - A Cheminformatics Modeling Laboratory for Fitting and Assessing Machine Learning Models in R.</li>
+<li><a href="https://github.com/sustainable-processes/summit" rel="noopener noreferrer">Summit (⭐156)</a> - A python package for optimizing chemical reactions using machine learning (contains 10 algorithms + several benchmarks).</li>
+<li><a href="https://github.com/zbc0315/synomega" rel="noopener noreferrer">synomega (⭐2)</a> - Retrosynthesis and reaction-prediction toolkit (D-MPNN template classifier + RDKit) with single-step retro/forward prediction, multi-step route planning, a continuous synthesizability score, and multi-component evolution.</li>
 </ul>
 <p><a id="lib-web"></a></p>
 <h3 id="web-apis"><a class="anchor" aria-hidden="true" tabindex="-1" href="#web-apis"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Web APIs</h3><ul>
-<li><a href="https://github.com/ropensci/webchem" rel="noopener noreferrer">webchem</a> - Chemical Information from the Web.</li>
+<li><a href="https://github.com/ropensci/webchem" rel="noopener noreferrer">webchem (⭐187)</a> - Chemical Information from the Web.</li>
 <li><a href="http://pubchempy.readthedocs.io" rel="noopener noreferrer">PubChemPy</a> - Python wrapper for the PubChem PUG REST API.</li>
 <li><a href="http://chemspipy.readthedocs.org" rel="noopener noreferrer">ChemSpiPy</a> - Python wrapper for the ChemSpider API.</li>
 <li><a href="http://cirpy.readthedocs.org/" rel="noopener noreferrer">CIRpy</a> - Python wrapper for the <a href="https://cactus.nci.nih.gov/chemical/structure" rel="noopener noreferrer">NCI Chemical Identifier Resolver (CIR)</a>.</li>
-<li><a href="https://github.com/chembl/chembl_beaker" rel="noopener noreferrer">Beaker</a> - <a href="http://www.rdkit.org/" rel="noopener noreferrer">RDKit</a> and <a href="https://cactus.nci.nih.gov/osra/" rel="noopener noreferrer">OSRA</a> in the <a href="http://bottlepy.org/docs/dev/" rel="noopener noreferrer">Bottle</a> on <a href="http://www.tornadoweb.org/en/stable/" rel="noopener noreferrer">Tornado</a>.</li>
-<li><a href="https://github.com/girke-lab/chemminetools" rel="noopener noreferrer">chemminetools</a> - Open source web framework for small molecule analysis based on Django.</li>
+<li><a href="https://github.com/chembl/chembl_beaker" rel="noopener noreferrer">Beaker (⭐50)</a> - <a href="http://www.rdkit.org/" rel="noopener noreferrer">RDKit</a> and <a href="https://cactus.nci.nih.gov/osra/" rel="noopener noreferrer">OSRA</a> in the <a href="http://bottlepy.org/docs/dev/" rel="noopener noreferrer">Bottle</a> on <a href="http://www.tornadoweb.org/en/stable/" rel="noopener noreferrer">Tornado</a>.</li>
+<li><a href="https://github.com/girke-lab/chemminetools" rel="noopener noreferrer">chemminetools (⭐42)</a> - Open source web framework for small molecule analysis based on Django.</li>
 <li><a href="http://ambit.sourceforge.net/" rel="noopener noreferrer">ambit</a> - offers chemoinformatics functionality via REST web services.</li>
 </ul>
 <p><a id="lib-db"></a></p>
 <h3 id="databases"><a class="anchor" aria-hidden="true" tabindex="-1" href="#databases"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Databases</h3><ul>
-<li><a href="https://github.com/rvianello/razi" rel="noopener noreferrer">razi</a> - Cheminformatic extension for the SQLAlchemy database.</li>
+<li><a href="https://github.com/rvianello/razi" rel="noopener noreferrer">razi (⭐41)</a> - Cheminformatic extension for the SQLAlchemy database.</li>
 <li><a href="https://bitbucket.org/fiehnlab/fiehnlab-cts/src/master/" rel="noopener noreferrer">Chemical Translation Service</a> - Source code of the <a href="https://cts.fiehnlab.ucdavis.edu/" rel="noopener noreferrer">Chemical Translation Service</a> web service.</li>
 </ul>
 <p><a id="lib-dock"></a></p>
 <h3 id="docking-1"><a class="anchor" aria-hidden="true" tabindex="-1" href="#docking-1"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Docking</h3><ul>
 <li><a href="https://www.rosettacommons.org/docs/latest/Home" rel="noopener noreferrer">Rosetta</a> - A comprehensive software suite for modeling macromolecular structures. Used larely for protein-protein docking.</li>
-<li><a href="https://github.com/dockstring/dockstring" rel="noopener noreferrer">DOCKSTRING</a> - Automates and standardizes ligand preparation for AutoDock Vina.</li>
+<li><a href="https://github.com/dockstring/dockstring" rel="noopener noreferrer">DOCKSTRING (⭐191)</a> - Automates and standardizes ligand preparation for AutoDock Vina.</li>
 </ul>
 <p><a id="lib-md"></a></p>
 <h3 id="molecular-dynamics"><a class="anchor" aria-hidden="true" tabindex="-1" href="#molecular-dynamics"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Molecular Dynamics</h3><ul>
 <li><a href="http://www.gromacs.org/" rel="noopener noreferrer">Gromacs</a> - Molecular dynamics package mainly designed for simulations of proteins, lipids and nucleic acids.</li>
 <li><a href="http://openmm.org/" rel="noopener noreferrer">OpenMM</a> - High performance toolkit for molecular simulation including extensive language bindings for Python, C, C++, and even Fortran.</li>
 <li><a href="https://www.ks.uiuc.edu/Research/namd/" rel="noopener noreferrer">NAMD</a> - a parallel molecular dynamics code designed for high-performance simulation of large biomolecular systems.</li>
-<li><a href="https://github.com/mdtraj/mdtraj" rel="noopener noreferrer">MDTraj</a> - Analysis of molecular dynamics trajectories.</li>
-<li><a href="https://github.com/cclib/cclib" rel="noopener noreferrer">cclib</a> - Parsers and algorithms for computational chemistry logfiles.</li>
-<li><a href="https://github.com/prody/ProDy" rel="noopener noreferrer">ProDy</a> - A Python package for protein dynamics analysis</li>
+<li><a href="https://github.com/mdtraj/mdtraj" rel="noopener noreferrer">MDTraj (⭐747)</a> - Analysis of molecular dynamics trajectories.</li>
+<li><a href="https://github.com/cclib/cclib" rel="noopener noreferrer">cclib (⭐435)</a> - Parsers and algorithms for computational chemistry logfiles.</li>
+<li><a href="https://github.com/prody/ProDy" rel="noopener noreferrer">ProDy (⭐562)</a> - A Python package for protein dynamics analysis</li>
 </ul>
 <p><a id="lib-others"></a></p>
 <h3 id="others"><a class="anchor" aria-hidden="true" tabindex="-1" href="#others"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Others</h3><ul>
-<li><p><a href="https://github.com/girke-lab/eiR" rel="noopener noreferrer">eiR</a> - Accelerated similarity searching of small molecules</p>
+<li><p><a href="https://github.com/girke-lab/eiR" rel="noopener noreferrer">eiR (⭐4)</a> - Accelerated similarity searching of small molecules</p>
 </li>
-<li><p><a href="https://github.com/dan2097/opsin" rel="noopener noreferrer">OPSIN</a> - Open Parser for Systematic IUPAC nomenclature</p>
+<li><p><a href="https://github.com/dan2097/opsin" rel="noopener noreferrer">OPSIN (⭐249)</a> - Open Parser for Systematic IUPAC nomenclature</p>
 </li>
-<li><p><a href="https://github.com/MolSSI/cookiecutter-cms" rel="noopener noreferrer">Cookiecutter for Computational Molecular Sciences</a> - Python-centric Cookiecutter for Molecular Computational Chemistry Packages by <a href="https://molssi.org/" rel="noopener noreferrer">MolSSL</a></p>
+<li><p><a href="https://github.com/MolSSI/cookiecutter-cms" rel="noopener noreferrer">Cookiecutter for Computational Molecular Sciences (⭐466)</a> - Python-centric Cookiecutter for Molecular Computational Chemistry Packages by <a href="https://molssi.org/" rel="noopener noreferrer">MolSSL</a></p>
 </li>
-<li><p><a href="https://github.com/PrincetonUniversity/auto-qchem" rel="noopener noreferrer">Auto-QChem</a> - an automated workflow for the generation and storage of DFT calculations for organic molecules.</p>
+<li><p><a href="https://github.com/PrincetonUniversity/auto-qchem" rel="noopener noreferrer">Auto-QChem (⭐134)</a> - an automated workflow for the generation and storage of DFT calculations for organic molecules.</p>
 </li>
 <li><p><a href="https://git.durrantlab.pitt.edu/jdurrant/gypsum_dl" rel="noopener noreferrer">Gypsum-DL</a> - a program for converting 2D SMILES strings to 3D models.</p>
 </li>
-<li><p><a href="https://github.com/connorcoley/rdchiral" rel="noopener noreferrer">RDchiral</a> - Wrapper for RDKit's RunReactants to improve stereochemistry handling</p>
+<li><p><a href="https://github.com/connorcoley/rdchiral" rel="noopener noreferrer">RDchiral (⭐194)</a> - Wrapper for RDKit's RunReactants to improve stereochemistry handling</p>
 </li>
-<li><p><a href="https://github.com/Et9797/confgen-webapp" rel="noopener noreferrer">confgen</a> - Webapp for generating conformers</p>
+<li><p><a href="https://github.com/Et9797/confgen-webapp" rel="noopener noreferrer">confgen (⭐7)</a> - Webapp for generating conformers</p>
 </li>
 </ul>
 <h2 id="journals"><a class="anchor" aria-hidden="true" tabindex="-1" href="#journals"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Journals</h2><ul>
@@ -191,8 +272,8 @@ with integrated uncertainty quantification, interpretability, and hyperparameter
 </ul>
 <h2 id="resources"><a class="anchor" aria-hidden="true" tabindex="-1" href="#resources"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Resources</h2><h3 id="courses"><a class="anchor" aria-hidden="true" tabindex="-1" href="#courses"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Courses</h3><ul>
 <li><a href="http://learncheminformatics.com/" rel="noopener noreferrer">Learncheminformatics.com</a> - "Cheminformatics: Navigating the world of chemical data" courese at Indiana University.</li>
-<li><a href="https://github.com/Mishima-syk/py4chemoinformatics" rel="noopener noreferrer">Python for chemoinformatics</a></li>
-<li><a href="https://github.com/volkamerlab/TeachOpenCADD" rel="noopener noreferrer">TeachOpenCADD</a> - A teaching platform for computer-aided drug design (CADD) using open source packages and data.</li>
+<li><a href="https://github.com/Mishima-syk/py4chemoinformatics" rel="noopener noreferrer">Python for chemoinformatics (⭐237)</a></li>
+<li><a href="https://github.com/volkamerlab/TeachOpenCADD" rel="noopener noreferrer">TeachOpenCADD (⭐1.1k)</a> - A teaching platform for computer-aided drug design (CADD) using open source packages and data.</li>
 <li><a href="https://chem.libretexts.org/Courses/Intercollegiate_Courses/Cheminformatics_OLCC_(2019)" rel="noopener noreferrer">Cheminformatics OLCC</a> - Cheminformatics course of the Collaborative Intercollegiate Online Chemistry Course (OLCC) course of University of Arkansas at Little Rock by Robert Belford</li>
 <li><a href="http://bigchem.eu/alllectures" rel="noopener noreferrer">BigChem</a> - All lectures of <a href="http://bigchem.eu/" rel="noopener noreferrer">BigChem</a> (A Horizon 2020 MSC ITN EID project, which provides innovative education in large chemical data analysis.)</li>
 <li><a href="https://dasher.wustl.edu/chem478/" rel="noopener noreferrer">Molecular modeling course</a> - by Dr. <a href="https://dasher.wustl.edu/" rel="noopener noreferrer">Jay Ponder</a>, a professor from WashU St.Louis.</li>
@@ -228,10 +309,10 @@ with integrated uncertainty quantification, interpretability, and hyperparameter
 </ul>
 <p><a id="see-also"></a></p>
 <h2 id="see-also"><a class="anchor" aria-hidden="true" tabindex="-1" href="#see-also"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>See Also</h2><ul>
-<li><a href="https://github.com/hussius/deeplearning-biology#chemoinformatics-and-drug-discovery-" rel="noopener noreferrer">deeplearning-biology</a> - Chemoinformatics and drug discovery section in deeplearning-biology repo.</li>
-<li><a href="https://github.com/lmmentel/awesome-python-chemistry" rel="noopener noreferrer">awesome-python-chemistry</a> - Another list focuses on Python stuff related to Chemistry.</li>
-<li><a href="https://github.com/benb111/awesome-small-molecule-ml" rel="noopener noreferrer">awesome-small-molecule-ml</a> - A list of papers, data sets, and other resources for machine learning for small-molecule drug discovery.</li>
-<li><a href="https://github.com/yangnianzu0515/awesome-molecular-docking" rel="noopener noreferrer">awesome-molecular-docking</a> - A curated list of molecular docking software, datasets, and other closely related resources.</li>
+<li><a href="https://github.com/hussius/deeplearning-biology#chemoinformatics-and-drug-discovery-" rel="noopener noreferrer">deeplearning-biology (⭐2.2k)</a> - Chemoinformatics and drug discovery section in deeplearning-biology repo.</li>
+<li><a href="https://github.com/lmmentel/awesome-python-chemistry" rel="noopener noreferrer">awesome-python-chemistry (⭐1.5k)</a> - Another list focuses on Python stuff related to Chemistry.</li>
+<li><a href="https://github.com/benb111/awesome-small-molecule-ml" rel="noopener noreferrer">awesome-small-molecule-ml (⭐245)</a> - A list of papers, data sets, and other resources for machine learning for small-molecule drug discovery.</li>
+<li><a href="https://github.com/yangnianzu0515/awesome-molecular-docking" rel="noopener noreferrer">awesome-molecular-docking (⭐108)</a> - A curated list of molecular docking software, datasets, and other closely related resources.</li>
 <li><a href="https://molssi.org/software-search/" rel="noopener noreferrer">MolSSI Molecular Software Database</a>
 ＊<a href="https://fiehnlab.ucdavis.edu/staff/kind/metabolomics" rel="noopener noreferrer">Pages created by Tobias Kind, PhD</a></li>
 </ul>
@@ -239,5 +320,47 @@ with integrated uncertainty quantification, interpretability, and hyperparameter
 
 
     </main>
+    
+    <script>
+      (function() {
+        const toggle = document.getElementById('theme-toggle');
+        const icon = toggle.querySelector('.theme-icon');
+        const html = document.documentElement;
+        const main = document.querySelector('main');
+        
+        // Get saved theme or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        
+        function setTheme(theme) {
+          const colorMode = theme === 'dark' ? 'dark' : 'light';
+          
+          html.setAttribute('data-theme', theme);
+          html.setAttribute('data-color-mode', colorMode);
+          main.setAttribute('data-color-mode', colorMode);
+          
+          // Force background colors
+          if (theme === 'dark') {
+            html.style.backgroundColor = '#0d1117';
+            document.body.style.backgroundColor = '#0d1117';
+          } else {
+            html.style.backgroundColor = '#ffffff';
+            document.body.style.backgroundColor = '#ffffff';
+          }
+          
+          icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+          localStorage.setItem('theme', theme);
+        }
+        
+        // Set initial theme
+        setTheme(currentTheme);
+        
+        // Toggle theme on button click
+        toggle.addEventListener('click', () => {
+          const current = localStorage.getItem('theme') || 'light';
+          const next = current === 'light' ? 'dark' : 'light';
+          setTheme(next);
+        });
+      })();
+    </script>
   </body>
 </html>
