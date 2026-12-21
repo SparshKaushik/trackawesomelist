@@ -16,531 +16,802 @@
     <meta property="og:title" content="Track Awesome Design Patterns Updates Weekly" />
     <meta property="og:description" content="A curated list of software and architecture related design patterns." />
     <meta property="og:site_name" content="Track Awesome List" />
+    <script>
+      // Apply theme BEFORE any CSS loads to prevent flash
+      (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        const html = document.documentElement;
+        
+        if (theme === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+          html.setAttribute('data-color-mode', 'dark');
+          // Force dark background immediately
+          html.style.backgroundColor = '#0d1117';
+          document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.backgroundColor = '#0d1117';
+          });
+        } else {
+          html.setAttribute('data-color-mode', 'light');
+        }
+      })();
+    </script>
     <style>
+      /* Light mode variables */
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #24292f;
+        --toggle-bg: #f6f8fa;
+        --toggle-border: #d0d7de;
+      }
+      
+      /* Dark mode variables */
+      [data-theme="dark"] {
+        --bg-color: #0d1117;
+        --text-color: #c9d1d9;
+        --toggle-bg: #21262d;
+        --toggle-border: #30363d;
+      }
+      
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-color) !important;
+        color: var(--text-color);
+      }
+      
       main {
         max-width: 1024px;
         margin: 0 auto;
-        padding: 0 0.5em;
+        padding: 1em 0.5em 0 0.5em;
+        min-height: 100vh;
+        background-color: var(--bg-color) !important;
       }
+      
+      /* Force dark backgrounds on markdown-body */
+      [data-theme="dark"] .markdown-body {
+        background-color: #0d1117 !important;
+        color: #c9d1d9;
+      }
+      
+      /* Toggle switch styles */
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: var(--toggle-bg);
+        border: 1px solid var(--toggle-border);
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      
+      .theme-toggle:hover {
+        opacity: 0.8;
+      }
+      
+      .theme-toggle:active {
+        transform: scale(0.95);
+      }
+      
       :root,[data-color-mode=light][data-light-theme=light],[data-color-mode=dark][data-dark-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}@media (prefers-color-scheme:light){[data-color-mode=auto][data-light-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}}@media (prefers-color-scheme:dark){[data-color-mode=auto][data-dark-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}}[data-color-mode=light][data-light-theme=dark],[data-color-mode=dark][data-dark-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}@media (prefers-color-scheme:light){[data-color-mode=auto][data-light-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}}@media (prefers-color-scheme:dark){[data-color-mode=auto][data-dark-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}}.markdown-body{word-wrap:break-word;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;font-size:16px;line-height:1.5}.markdown-body:before{content:"";display:table}.markdown-body:after{clear:both;content:"";display:table}.markdown-body>:first-child{margin-top:0!important}.markdown-body>:last-child{margin-bottom:0!important}.markdown-body a:not([href]){color:inherit;text-decoration:none}.markdown-body .absent{color:var(--color-danger-fg)}.markdown-body .anchor{float:left;margin-left:-20px;padding-right:4px;line-height:1}.markdown-body .anchor:focus{outline:none}.markdown-body p,.markdown-body blockquote,.markdown-body ul,.markdown-body ol,.markdown-body dl,.markdown-body table,.markdown-body pre,.markdown-body details{margin-top:0;margin-bottom:16px}.markdown-body hr{height:.25em;background-color:var(--color-border-default);border:0;margin:24px 0;padding:0}.markdown-body blockquote{color:var(--color-fg-muted);border-left:.25em solid var(--color-border-default);padding:0 1em}.markdown-body blockquote>:first-child{margin-top:0}.markdown-body blockquote>:last-child{margin-bottom:0}.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{margin-top:24px;margin-bottom:16px;font-weight:600;line-height:1.25}.markdown-body h1 .octicon-link,.markdown-body h2 .octicon-link,.markdown-body h3 .octicon-link,.markdown-body h4 .octicon-link,.markdown-body h5 .octicon-link,.markdown-body h6 .octicon-link{color:var(--color-fg-default);vertical-align:middle;visibility:hidden}.markdown-body h1:hover .anchor,.markdown-body h2:hover .anchor,.markdown-body h3:hover .anchor,.markdown-body h4:hover .anchor,.markdown-body h5:hover .anchor,.markdown-body h6:hover .anchor{text-decoration:none}.markdown-body h1:hover .anchor .octicon-link,.markdown-body h2:hover .anchor .octicon-link,.markdown-body h3:hover .anchor .octicon-link,.markdown-body h4:hover .anchor .octicon-link,.markdown-body h5:hover .anchor .octicon-link,.markdown-body h6:hover .anchor .octicon-link{visibility:visible}.markdown-body h1 tt,.markdown-body h1 code,.markdown-body h2 tt,.markdown-body h2 code,.markdown-body h3 tt,.markdown-body h3 code,.markdown-body h4 tt,.markdown-body h4 code,.markdown-body h5 tt,.markdown-body h5 code,.markdown-body h6 tt,.markdown-body h6 code{font-size:inherit;padding:0 .2em}.markdown-body h1{border-bottom:1px solid var(--color-border-muted);padding-bottom:.3em;font-size:2em}.markdown-body h2{border-bottom:1px solid var(--color-border-muted);padding-bottom:.3em;font-size:1.5em}.markdown-body h3{font-size:1.25em}.markdown-body h4{font-size:1em}.markdown-body h5{font-size:.875em}.markdown-body h6{color:var(--color-fg-muted);font-size:.85em}.markdown-body summary h1,.markdown-body summary h2,.markdown-body summary h3,.markdown-body summary h4,.markdown-body summary h5,.markdown-body summary h6{display:inline-block}.markdown-body summary h1 .anchor,.markdown-body summary h2 .anchor,.markdown-body summary h3 .anchor,.markdown-body summary h4 .anchor,.markdown-body summary h5 .anchor,.markdown-body summary h6 .anchor{margin-left:-40px}.markdown-body summary h1,.markdown-body summary h2{border-bottom:0;padding-bottom:0}.markdown-body ul,.markdown-body ol{padding-left:2em}.markdown-body ul.no-list,.markdown-body ol.no-list{padding:0;list-style-type:none}.markdown-body ol[type="1"]{list-style-type:decimal}.markdown-body ol[type=a]{list-style-type:lower-alpha}.markdown-body ol[type=i]{list-style-type:lower-roman}.markdown-body div>ol:not([type]){list-style-type:decimal}.markdown-body ul ul,.markdown-body ul ol,.markdown-body ol ol,.markdown-body ol ul{margin-top:0;margin-bottom:0}.markdown-body li>p{margin-top:16px}.markdown-body li+li{margin-top:.25em}.markdown-body dl{padding:0}.markdown-body dl dt{margin-top:16px;padding:0;font-size:1em;font-style:italic;font-weight:600}.markdown-body dl dd{margin-bottom:16px;padding:0 16px}.markdown-body table{width:100%;width:-webkit-max-content;width:-webkit-max-content;width:max-content;max-width:100%;display:block;overflow:auto}.markdown-body table th{font-weight:600}.markdown-body table th,.markdown-body table td{border:1px solid var(--color-border-default);padding:6px 13px}.markdown-body table tr{background-color:var(--color-canvas-default);border-top:1px solid var(--color-border-muted)}.markdown-body table tr:nth-child(2n){background-color:var(--color-canvas-subtle)}.markdown-body table img{background-color:rgba(0,0,0,0)}.markdown-body img{max-width:100%;box-sizing:content-box;background-color:var(--color-canvas-default)}.markdown-body img[align=right]{padding-left:20px}.markdown-body img[align=left]{padding-right:20px}.markdown-body .emoji{max-width:none;vertical-align:text-top;background-color:rgba(0,0,0,0)}.markdown-body span.frame{display:block;overflow:hidden}.markdown-body span.frame>span{float:left;width:auto;border:1px solid var(--color-border-default);margin:13px 0 0;padding:7px;display:block;overflow:hidden}.markdown-body span.frame span img{float:left;display:block}.markdown-body span.frame span span{clear:both;color:var(--color-fg-default);padding:5px 0 0;display:block}.markdown-body span.align-center{clear:both;display:block;overflow:hidden}.markdown-body span.align-center>span{text-align:center;margin:13px auto 0;display:block;overflow:hidden}.markdown-body span.align-center span img{text-align:center;margin:0 auto}.markdown-body span.align-right{clear:both;display:block;overflow:hidden}.markdown-body span.align-right>span{text-align:right;margin:13px 0 0;display:block;overflow:hidden}.markdown-body span.align-right span img{text-align:right;margin:0}.markdown-body span.float-left{float:left;margin-right:13px;display:block;overflow:hidden}.markdown-body span.float-left span{margin:13px 0 0}.markdown-body span.float-right{float:right;margin-left:13px;display:block;overflow:hidden}.markdown-body span.float-right>span{text-align:right;margin:13px auto 0;display:block;overflow:hidden}.markdown-body code,.markdown-body tt{background-color:var(--color-neutral-muted);border-radius:6px;margin:0;padding:.2em .4em;font-size:85%}.markdown-body code br,.markdown-body tt br{display:none}.markdown-body del code{-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}.markdown-body samp{font-size:85%}.markdown-body pre{word-wrap:normal}.markdown-body pre code{font-size:100%}.markdown-body pre>code{word-break:normal;white-space:pre;background:0 0;border:0;margin:0;padding:0}.markdown-body .highlight{margin-bottom:16px}.markdown-body .highlight pre{word-break:normal;margin-bottom:0}.markdown-body .highlight pre,.markdown-body pre{background-color:var(--color-canvas-subtle);border-radius:6px;padding:16px;font-size:85%;line-height:1.45;overflow:auto}.markdown-body pre code,.markdown-body pre tt{max-width:auto;line-height:inherit;word-wrap:normal;background-color:rgba(0,0,0,0);border:0;margin:0;padding:0;display:inline;overflow:visible}.markdown-body .csv-data td,.markdown-body .csv-data th{text-align:left;white-space:nowrap;padding:5px;font-size:12px;line-height:1;overflow:hidden}.markdown-body .csv-data .blob-num{text-align:right;background:var(--color-canvas-default);border:0;padding:10px 8px 9px}.markdown-body .csv-data tr{border-top:0}.markdown-body .csv-data th{background:var(--color-canvas-subtle);border-top:0;font-weight:600}.markdown-body [data-footnote-ref]:before{content:"["}.markdown-body [data-footnote-ref]:after{content:"]"}.markdown-body .footnotes{color:var(--color-fg-muted);border-top:1px solid var(--color-border-default);font-size:12px}.markdown-body .footnotes ol{padding-left:16px}.markdown-body .footnotes li{position:relative}.markdown-body .footnotes li:target:before{pointer-events:none;content:"";border:2px solid var(--color-accent-emphasis);border-radius:6px;position:absolute;top:-8px;bottom:-8px;left:-24px;right:-8px}.markdown-body .footnotes li:target{color:var(--color-fg-default)}.markdown-body .footnotes .data-footnote-backref g-emoji{font-family:monospace}.markdown-body{background-color:var(--color-canvas-default);color:var(--color-fg-default)}.markdown-body a{color:var(--color-accent-fg);text-decoration:none}.markdown-body a:hover{text-decoration:underline}.markdown-body iframe{background-color:#fff;border:0;margin-bottom:16px}.markdown-body svg.octicon{fill:currentColor}.markdown-body .anchor>.octicon{display:inline}.markdown-body .highlight .token.keyword,.gfm-highlight .token.keyword{color:var(--color-prettylights-syntax-keyword)}.markdown-body .highlight .token.tag .token.class-name,.markdown-body .highlight .token.tag .token.script .token.punctuation,.gfm-highlight .token.tag .token.class-name,.gfm-highlight .token.tag .token.script .token.punctuation{color:var(--color-prettylights-syntax-storage-modifier-import)}.markdown-body .highlight .token.operator,.markdown-body .highlight .token.number,.markdown-body .highlight .token.boolean,.markdown-body .highlight .token.tag .token.punctuation,.markdown-body .highlight .token.tag .token.script .token.script-punctuation,.markdown-body .highlight .token.tag .token.attr-name,.gfm-highlight .token.operator,.gfm-highlight .token.number,.gfm-highlight .token.boolean,.gfm-highlight .token.tag .token.punctuation,.gfm-highlight .token.tag .token.script .token.script-punctuation,.gfm-highlight .token.tag .token.attr-name{color:var(--color-prettylights-syntax-constant)}.markdown-body .highlight .token.function,.gfm-highlight .token.function{color:var(--color-prettylights-syntax-entity)}.markdown-body .highlight .token.string,.gfm-highlight .token.string{color:var(--color-prettylights-syntax-string)}.markdown-body .highlight .token.comment,.gfm-highlight .token.comment{color:var(--color-prettylights-syntax-comment)}.markdown-body .highlight .token.class-name,.gfm-highlight .token.class-name{color:var(--color-prettylights-syntax-variable)}.markdown-body .highlight .token.regex,.gfm-highlight .token.regex{color:var(--color-prettylights-syntax-string)}.markdown-body .highlight .token.regex .regex-delimiter,.gfm-highlight .token.regex .regex-delimiter{color:var(--color-prettylights-syntax-constant)}.markdown-body .highlight .token.tag .token.tag,.markdown-body .highlight .token.property,.gfm-highlight .token.tag .token.tag,.gfm-highlight .token.property{color:var(--color-prettylights-syntax-entity-tag)}
     </style>
   </head>
   <body>
-    <main data-color-mode="light" data-light-theme="light" data-dark-theme="dark" class="markdown-body">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+      <span class="theme-icon">🌙</span>
+    </button>
+    
+    <main data-light-theme="light" data-dark-theme="dark" class="markdown-body">
       <h1>Track Awesome Design Patterns Updates Weekly</h1>
 <p>A curated list of software and architecture related design patterns.</p>
-<p><a href="/">🏠 Home</a><span> · </span><a href="https://www.trackawesomelist.com/search/">🔍 Search</a><span> · </span><a href="https://www.trackawesomelist.com/DovAmir/awesome-design-patterns/week/rss.xml">🔥 Feed</a><span> · </span><a href="https://trackawesomelist.us17.list-manage.com/subscribe?u=d2f0117aa829c83a63ec63c2f&id=36a103854c">📮 Subscribe</a><span> · </span><a href="https://github.com/sponsors/theowenyoung">❤️  Sponsor</a><span> · </span><a href="https://github.com/DovAmir/awesome-design-patterns">😺 DovAmir/awesome-design-patterns</a><span> · </span><span>⭐ 43K</span><span> · </span><span>🏷️ Computer Science</span></p>
+<p><a href="/">🏠 Home</a><span> · </span><a href="https://www.trackawesomelist.com/search/">🔍 Search</a><span> · </span><a href="https://www.trackawesomelist.com/DovAmir/awesome-design-patterns/week/rss.xml">🔥 Feed</a><span> · </span><a href="https://trackawesomelist.us17.list-manage.com/subscribe?u=d2f0117aa829c83a63ec63c2f&id=36a103854c">📮 Subscribe</a><span> · </span><a href="https://github.com/sponsors/theowenyoung">❤️  Sponsor</a><span> · </span><a href="https://github.com/DovAmir/awesome-design-patterns">😺 DovAmir/awesome-design-patterns</a><span> · </span><span>⭐ 50K</span><span> · </span><span>🏷️ Computer Science</span></p>
 <p><span>[ </span><a href="/DovAmir/awesome-design-patterns/">Daily</a><span> / </span><span>Weekly</span><span> / </span><a href="/DovAmir/awesome-design-patterns/readme/">Overview</a><span> ]</span></p>
 
-<h2><a href="https://www.trackawesomelist.com/2023/5/">Jan 30 - Feb 05, 2023</a></h2><h3><p>Machine Learning</p>
+<h2><a href="https://www.trackawesomelist.com/2026/52/">Dec 28 - Jan 03, 2026</a></h2><h3><p>Agent Design Patterns</p>
 </h3>
 <ul>
-<li><a href="https://github.com/terrytangyuan/distributed-ml-patterns" rel="noopener noreferrer">distributed-ml-patterns (⭐445)</a> - Distributed machine learning system patterns.</li>
+<li>⭐ <a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener noreferrer">Building Effective Agents</a> - Anthropic's guide to composable workflow and agent patterns, with advice on when not to use agents. <code>guide</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" rel="noopener noreferrer">A Practical Guide to Building Agents</a> - OpenAI's guide to agent foundations, orchestration patterns and guardrail types. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/introduction.html" rel="noopener noreferrer">Agentic AI Patterns and Workflows on AWS</a> - Catalog of agent patterns and LLM workflows, mapped onto classic event-driven patterns. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2405.10467" rel="noopener noreferrer">Agent Design Pattern Catalogue</a> - Academic catalogue of 18 architectural patterns for foundation-model agents, with forces, trade-offs and a decision model. <code>paper</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/nibzard/awesome-agentic-patterns" rel="noopener noreferrer">Awesome Agentic Patterns (⭐5.1k)</a> - Open catalog of about 200 production agent patterns, each with problem, solution, trade-offs and references. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.deeplearning.ai/the-batch/how-agents-can-improve-llm-performance/" rel="noopener noreferrer">Agentic Design Patterns</a> - Andrew Ng's series on reflection, tool use, planning and multi-agent collaboration. <code>guide</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://huyenchip.com/2025/01/07/agents.html" rel="noopener noreferrer">Agents</a> - Chip Huyen's chapter on tools, planning, reflection and agent failure modes. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/humanlayer/12-factor-agents" rel="noopener noreferrer">12-Factor Agents (⭐28k)</a> - Twelve engineering principles for production-grade LLM agents. <code>guide</code> <code>2025</code></li>
+</ul>
+<h3><p>Multi-Agent Orchestration</p>
+</h3>
+<ul>
+<li><a href="https://claude.com/blog/multi-agent-coordination-patterns" rel="noopener noreferrer">Multi-Agent Coordination Patterns</a> - Anthropic's five coordination patterns, each with where it works, where it struggles and how to move between them. <code>catalog</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li>⭐ <a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" rel="noopener noreferrer">Choose a Design Pattern for Your Agentic AI System</a> - Google Cloud decision guide comparing single-agent and multi-agent patterns. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.langchain.com/oss/python/langchain/multi-agent" rel="noopener noreferrer">Multi-Agent Patterns</a> - LangChain comparison of subagent, handoff, skill and router architectures, with performance trade-offs. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://adk.dev/workflows/patterns/" rel="noopener noreferrer">Multi-Agent Workflow Patterns</a> - Google Agent Development Kit catalog of multi-agent patterns with code. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.confluent.io/blog/event-driven-multi-agent-systems/" rel="noopener noreferrer">Four Design Patterns for Event-Driven, Multi-Agent Systems</a> - Orchestrator-worker, hierarchical, blackboard and market-based patterns mapped onto event streaming. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://cognition.com/blog/multi-agents-working" rel="noopener noreferrer">Multi-Agents: What's Actually Working</a> - Cognition's account of which multi-agent setups hold up in production and which do not. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2501.06322" rel="noopener noreferrer">Multi-Agent Collaboration Mechanisms: A Survey of LLMs</a> - Survey classifying multi-agent collaboration by type, structure, strategy and coordination protocol. <code>paper</code> <code>2025</code></li>
+</ul>
+<h3><p>Agent Protocols &amp; Tool Design</p>
+</h3>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" rel="noopener noreferrer">Writing Effective Tools for Agents</a> - Anthropic's principles for designing, evaluating and refining tools that agents call. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li>⭐ <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener noreferrer">MCP Architecture Overview</a> - Official explanation of the Model Context Protocol's host, client and server model, primitives and message patterns. <code>spec</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://modelcontextprotocol.io/docs/develop/clients/client-best-practices" rel="noopener noreferrer">MCP Client Best Practices</a> - Official patterns for progressive tool discovery and programmatic tool calling across many servers. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://engineering.block.xyz/blog/blocks-playbook-for-designing-mcp-servers" rel="noopener noreferrer">Block's Playbook for Designing MCP Servers</a> - Design practices from building more than 60 MCP servers at Block. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://a2a-protocol.org/latest/topics/key-concepts/" rel="noopener noreferrer">A2A Protocol Documentation</a> - Core concepts and interaction mechanisms of the Agent2Agent protocol. <code>spec</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://agentskills.io/skill-creation/best-practices" rel="noopener noreferrer">Best Practices for Skill Creators</a> - Authoring patterns for Agent Skills, including progressive disclosure, gotchas sections and validation loops. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://developers.googleblog.com/en/developers-guide-to-ai-agent-protocols/" rel="noopener noreferrer">Developer's Guide to AI Agent Protocols</a> - Walkthrough of six agent protocols and the problem each one solves. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2504.16736" rel="noopener noreferrer">A Survey of AI Agent Protocols</a> - Academic survey classifying agent protocols and comparing them on security, scalability and latency. <code>paper</code> <code>2025</code></li>
+</ul>
+<h3><p>Context Engineering &amp; Memory</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener noreferrer">Effective Context Engineering for AI Agents</a> - Anthropic's guide to just-in-time retrieval, compaction, note-taking and sub-agent isolation. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.langchain.com/blog/context-engineering-for-agents" rel="noopener noreferrer">Context Engineering for Agents</a> - Context strategies organized as write, select, compress and isolate. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html" rel="noopener noreferrer">How to Fix Your Context</a> - Six tactics for mitigating four named context failure modes. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus" rel="noopener noreferrer">Context Engineering for AI Agents: Lessons from Building Manus</a> - Six production lessons on shaping context for a long-running agent. <code>case study</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools" rel="noopener noreferrer">Context Engineering: Memory, Compaction, and Tool Clearing</a> - Anthropic cookbook that implements and measures three context primitives on one long-running agent. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.langchain.com/oss/python/concepts/memory" rel="noopener noreferrer">LangGraph Memory Overview</a> - Concept guide to short-term and long-term agent memory and how to write it. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2512.13564" rel="noopener noreferrer">Memory in the Age of AI Agents</a> - Survey organizing agent memory by forms, functions and dynamics. <code>paper</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2406.06608" rel="noopener noreferrer">The Prompt Report</a> - Systematic survey with a taxonomy of 58 text prompting techniques. <code>paper</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.promptingguide.ai/" rel="noopener noreferrer">Prompt Engineering Guide</a> - Open guide to prompting techniques, from few-shot to ReAct. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener noreferrer">Claude Prompting Best Practices</a> - Anthropic's reference of prompting techniques for current models, including long-horizon agentic prompting. <code>guide</code> <code>living</code></li>
+</ul>
+<h3><p>Coding with Agents</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://simonwillison.net/guides/agentic-engineering-patterns/" rel="noopener noreferrer">Agentic Engineering Patterns</a> - Simon Willison's living guide to patterns and anti-patterns for working with coding agents. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://lexler.github.io/augmented-coding-patterns/" rel="noopener noreferrer">Augmented Coding Patterns</a> - Lada Kesseler and Ivett Ördög's catalog of patterns, anti-patterns and obstacles for AI-augmented development. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/PaulDuvall/ai-development-patterns" rel="noopener noreferrer">AI Development Patterns (⭐694)</a> - Paul Duvall's catalog of 29 patterns for building software with AI, each with maturity level, anti-patterns and examples. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://code.claude.com/docs/en/best-practices" rel="noopener noreferrer">Best Practices for Claude Code</a> - Anthropic's guide to context, verification and enforcement practices. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://learn.chatgpt.com/guides/best-practices" rel="noopener noreferrer">Codex Best Practices</a> - OpenAI's guide to prompting, planning, AGENTS.md, skills, review and common mistakes. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html" rel="noopener noreferrer">Context Engineering for Coding Agents</a> - Taxonomy of rules files, skills, subagents, MCP and hooks, and who decides when each loads. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md" rel="noopener noreferrer">Advanced Context Engineering for Coding Agents (⭐2.9k)</a> - The research, plan, implement workflow and compaction techniques for large codebases. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html" rel="noopener noreferrer">Understanding Spec-Driven Development: Kiro, spec-kit, and Tessl</a> - Taxonomy of spec-first, spec-anchored and spec-as-source development, with a critical comparison of three tools. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/obra/superpowers" rel="noopener noreferrer">Superpowers (⭐342k)</a> - Skills library encoding a development methodology from brainstorming through plans, test-driven development, debugging and review. <code>tool</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.thoughtworks.com/radar/techniques" rel="noopener noreferrer">Thoughtworks Technology Radar: Techniques</a> - Twice-yearly assessment of engineering techniques, including coding-agent practices to adopt, trial or treat with caution. <code>guide</code> <code>living</code></li>
+</ul>
+<h3><p>Software Factories &amp; Harness Engineering</p>
+</h3>
+<ul>
+<li><a href="https://openai.com/index/harness-engineering/" rel="noopener noreferrer">Harness Engineering: Leveraging Codex in an Agent-First World</a> - OpenAI's techniques for making a repository agent-legible and building a product with no hand-written code. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li>⭐ <a href="https://martinfowler.com/articles/harness-engineering.html" rel="noopener noreferrer">Harness Engineering for Coding Agent Users</a> - Framework of guides and sensors for the outer harness that keeps coding agents on track. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.anthropic.com/engineering/harness-design-long-running-apps" rel="noopener noreferrer">Harness Design for Long-Running Application Development</a> - Anthropic's planner, generator and evaluator harness for multi-hour autonomous builds. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://factory.strongdm.ai/" rel="noopener noreferrer">StrongDM Software Factory</a> - Principles and named techniques for non-interactive development driven by specs and scenarios. <code>catalog</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md" rel="noopener noreferrer">Why Software Factories Fail (⭐2.9k)</a> - Failure modes of lights-off factories and a front-loaded review process to replace them. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.github.com/gh-aw/patterns/chat-ops/" rel="noopener noreferrer">GitHub Agentic Workflows: Design Patterns</a> - Sixteen named patterns for running coding agents inside GitHub Actions. <code>catalog</code> <code>living</code>
+<strong>Case studies</strong></li>
+</ul>
+
+<ul>
+<li><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents" rel="noopener noreferrer">Minions: Stripe's One-Shot, End-to-End Coding Agents</a> - Two-part series on how Stripe runs unattended agents with isolated devboxes, blueprints and capped CI feedback. <code>case study</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1" rel="noopener noreferrer">Spotify's Background Coding Agent</a> - Four-part series on fleet-wide migrations with context engineering, verifier loops, pre-PR gates and an LLM judge. <code>case study</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://cursor.com/blog/cloud-agent-lessons" rel="noopener noreferrer">What We've Learned Building Cloud Agents</a> - Cursor's lessons from a year of running background agents, including what failed. <code>case study</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.uber.com/us/en/blog/efficient-software-factory/" rel="noopener noreferrer">Running a Software Factory Efficiently at Uber Scale</a> - Uber's techniques for controlling agent-fleet cost, from per-agent model selection to spend tiers. <code>case study</code> <code>2026</code></li>
+</ul>
+<h3><p>Evals &amp; Reliability</p>
+</h3>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" rel="noopener noreferrer">Demystifying Evals for AI Agents</a> - Anthropic's guide to grader types, capability and regression evals, and strategies per agent type. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li>⭐ <a href="https://hamel.dev/blog/posts/evals-faq/" rel="noopener noreferrer">AI Evals FAQ</a> - Hamel Husain and Shreya Shankar on error analysis, judge validation, synthetic data and evaluating agentic workflows. <code>guide</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" rel="noopener noreferrer">Evaluation Best Practices</a> - OpenAI's guide to eval design across single-turn, workflow and multi-agent architectures, with named anti-patterns. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://eugeneyan.com/writing/llm-evaluators/" rel="noopener noreferrer">Evaluating the Effectiveness of LLM-Evaluators</a> - Survey of LLM-as-judge techniques, biases and alignment metrics. <code>guide</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2507.02825" rel="noopener noreferrer">Establishing Best Practices for Building Rigorous Agentic Benchmarks</a> - Checklist of validity pitfalls drawn from flaws in widely used agent benchmarks. <code>paper</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2503.13657" rel="noopener noreferrer">Why Do Multi-Agent LLM Systems Fail?</a> - Taxonomy of 14 multi-agent failure modes drawn from annotated traces. <code>paper</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener noreferrer">OpenTelemetry GenAI Semantic Conventions (⭐624)</a> - Vendor-neutral conventions for tracing model calls, agent invocations, tool executions and MCP. <code>spec</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2411.05285" rel="noopener noreferrer">AgentOps: Enabling Observability of LLM Agents</a> - Taxonomy of the artifacts and data to trace across the agent lifecycle. <code>paper</code> <code>2024</code></li>
+</ul>
+<h3><p>LLM Application Patterns</p>
+</h3>
+<ul>
+<li><a href="https://eugeneyan.com/writing/llm-patterns/" rel="noopener noreferrer">Patterns for Building LLM-based Systems &amp; Products</a> - Seven patterns: evals, RAG, fine-tuning, caching, guardrails, defensive UX and user feedback. <code>catalog</code> <code>2023</code></li>
+</ul>
+
+<ul>
+<li>⭐ <a href="https://martinfowler.com/articles/gen-ai-patterns/" rel="noopener noreferrer">Emerging Patterns in Building GenAI Products</a> - Pattern-format write-ups of evals, embeddings, RAG, hybrid retrieval, reranking, guardrails and fine-tuning. <code>catalog</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/lakshmanok/generative-ai-design-patterns" rel="noopener noreferrer">Generative AI Design Patterns (⭐477)</a> - Code and pattern list for the O'Reilly book cataloguing 32 patterns for generative AI applications. <code>book</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://huyenchip.com/2024/07/25/genai-platform.html" rel="noopener noreferrer">Building a Generative AI Platform</a> - Reference architecture adding context construction, guardrails, routing, gateways, caching and observability step by step. <code>guide</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://applied-llms.org/" rel="noopener noreferrer">What We've Learned From a Year of Building with LLMs</a> - Six practitioners' tactical, operational and strategic lessons. <code>guide</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/NirDiamant/RAG_Techniques" rel="noopener noreferrer">RAG Techniques (⭐31k)</a> - Runnable notebooks for more than 40 RAG techniques, from basic retrieval to Graph RAG and Corrective RAG. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://graphrag.com/reference/" rel="noopener noreferrer">GraphRAG Pattern Catalog</a> - Neo4j's catalog of graph retriever and knowledge graph model patterns, each with context, usage and variants. <code>catalog</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://arxiv.org/abs/2501.09136" rel="noopener noreferrer">Agentic Retrieval-Augmented Generation: A Survey</a> - Survey of retrieval architectures driven by agents. <code>paper</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/GoogleCloudPlatform/ml-design-patterns" rel="noopener noreferrer">Machine Learning Design Patterns (⭐2.1k)</a> - Code for the O'Reilly book of 30 patterns across data representation, training, serving and reproducibility. <code>book</code> <code>2020</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/terrytangyuan/distributed-ml-patterns" rel="noopener noreferrer">Distributed ML Patterns (⭐547)</a> - Distributed machine learning system patterns. <code>catalog</code> <code>living</code></li>
+</ul>
+<h3><p>Agent Security</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://arxiv.org/abs/2506.08837" rel="noopener noreferrer">Design Patterns for Securing LLM Agents against Prompt Injections</a> - Six design patterns that give agents resistance to prompt injection, with ten case studies. <code>paper</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html" rel="noopener noreferrer">AI Agent Security Cheat Sheet</a> - OWASP controls for tool least privilege, memory isolation, human approval and output validation. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://developer.nvidia.com/blog/practical-security-guidance-for-sandboxing-agentic-workflows-and-managing-execution-risk/" rel="noopener noreferrer">Practical Security Guidance for Sandboxing Agentic Workflows</a> - NVIDIA AI Red Team's mandatory and recommended sandboxing controls for coding agents. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.anthropic.com/research/how-we-contain-claude" rel="noopener noreferrer">How We Contain Claude Across Products</a> - Anthropic's three containment patterns, with the failures each one missed. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/cosai-oasis/ws4-secure-design-agentic-systems" rel="noopener noreferrer">CoSAI Secure Design Patterns for Agentic Systems (⭐144)</a> - Cross-industry whitepapers and runbooks on MCP security, agent identity, tool design and runtime isolation. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems" rel="noopener noreferrer">Design Tenets for Agent Identity Management Systems</a> - Ten NIST tenets covering agent identity, delegation and zero standing privilege. <code>guide</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices" rel="noopener noreferrer">MCP Security Best Practices</a> - Official catalog of MCP attack patterns and mitigations. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener noreferrer">OWASP Top 10 for Agentic Applications</a> - The ten most critical risks for autonomous agents, with mitigation guidance. <code>catalog</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener noreferrer">OWASP Top 10 for LLM Applications</a> - The standard risk and mitigation list for LLM applications. <code>catalog</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-ai-services" rel="noopener noreferrer">Careful Adoption of Agentic AI Services</a> - Joint guidance from six national cyber agencies on designing, deploying and operating agentic systems. <code>guide</code> <code>2026</code></li>
+</ul>
+<h3><p>Programming Language Patterns</p>
+</h3>
+<ul>
+<li>⭐ <strong>Any language</strong> - <a href="https://refactoring.guru/design-patterns/catalog" rel="noopener noreferrer">Refactoring.Guru</a> - Illustrated catalog of the classic creational, structural and behavioral patterns with code in ten languages. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>C#</strong> - <a href="https://github.com/nemanjarogic/DesignPatternsLibrary" rel="noopener noreferrer">Design Patterns Library (⭐2.1k)</a> - Classic and other patterns implemented in C# with real-world examples. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>C++</strong> - <a href="https://en.wikibooks.org/wiki/More_C%2B%2B_Idioms" rel="noopener noreferrer">More C++ Idioms</a> - Wikibooks catalog of modern C++ idioms such as RAII, CRTP and pimpl. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>Go</strong> - <a href="https://github.com/tmrts/go-patterns" rel="noopener noreferrer">go-patterns (⭐28k)</a> - Curated collection of idiomatic Go design and application patterns. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>Java</strong> - <a href="https://java-design-patterns.com/patterns/" rel="noopener noreferrer">Java Design Patterns</a> - Large, actively maintained catalog of design patterns implemented in Java. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>JavaScript</strong> - <a href="https://patterns.addy.ie/" rel="noopener noreferrer">Learning JavaScript Design Patterns</a> - Addy Osmani's book on classic and modern JavaScript patterns. <code>book</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>Kotlin</strong> - <a href="https://github.com/dbacinski/Design-Patterns-In-Kotlin" rel="noopener noreferrer">Design Patterns in Kotlin (⭐6k)</a> - Classic design patterns implemented in Kotlin. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>Python</strong> - <a href="https://python-patterns.guide/" rel="noopener noreferrer">Python Design Patterns</a> - Brandon Rhodes' guide to which classic patterns fit Python and which the language makes unnecessary. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>Rust</strong> - <a href="https://rust-unofficial.github.io/patterns/" rel="noopener noreferrer">Rust Design Patterns</a> - Community book of Rust idioms, design patterns and anti-patterns. <code>book</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><strong>Swift</strong> - <a href="https://github.com/ochococo/Design-Patterns-In-Swift" rel="noopener noreferrer">Design Patterns in Swift (⭐15k)</a> - Classic design patterns implemented in Swift. <code>catalog</code> <code>living</code></li>
+</ul>
+<h3><p>General Architecture</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://github.com/donnemartin/system-design-primer" rel="noopener noreferrer">System Design Primer (⭐381k)</a> - Guide to designing large-scale systems, covering caching, replication, partitioning, queues and their trade-offs. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://martinfowler.com/architecture/" rel="noopener noreferrer">Software Architecture Guide</a> - Martin Fowler's hub for application and enterprise architecture articles and pattern catalogs. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://martinfowler.com/eaaCatalog/" rel="noopener noreferrer">Patterns of Enterprise Application Architecture</a> - Martin Fowler's catalog of enterprise application patterns for domain logic, data sources, object-relational mapping and session state. <code>catalog</code> <code>2002</code></li>
+</ul>
+
+<ul>
+<li><a href="https://developertoarchitect.com/lessons/" rel="noopener noreferrer">Software Architecture Monday</a> - Mark Richards' free series of more than 220 short lessons on architecture styles, patterns, anti-patterns and trade-offs. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://martinfowler.com/articles/patterns-legacy-displacement/" rel="noopener noreferrer">Patterns of Legacy Displacement</a> - Thoughtworks catalog of patterns for incrementally replacing legacy systems, such as Event Interception and Transitional Architecture. <code>catalog</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.domainlanguage.com/ddd/reference/" rel="noopener noreferrer">Domain-Driven Design Reference</a> - Eric Evans' free summary of every pattern and definition in domain-driven design, from bounded contexts to aggregates. <code>catalog</code> <code>2015</code></li>
+</ul>
+
+<ul>
+<li><a href="https://eda-visuals.boyney.io/" rel="noopener noreferrer">EDA Visuals</a> - David Boyne's collection of one-page visuals on event-driven architecture patterns, event design and messaging pitfalls. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://c4model.com/" rel="noopener noreferrer">C4 Model</a> - Simon Brown's set of hierarchical abstractions and diagram types for describing software architecture. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://adr.github.io/" rel="noopener noreferrer">Architectural Decision Records</a> - Community hub of decision record templates, decision-making practices and tooling. <code>guide</code> <code>living</code></li>
+</ul>
+<h3><p>Cloud &amp; Serverless</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html" rel="noopener noreferrer">AWS Cloud Design Patterns</a> - Implementations of circuit breaker, saga, strangler fig, transactional outbox, hexagonal architecture and other patterns. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://kgb1001001.github.io/cloudadoptionpatterns/" rel="noopener noreferrer">Cloud Application Architecture Patterns</a> - Open, vendor-neutral pattern language behind the O'Reilly book by Kyle Brown, Bobby Woolf and Joseph Yoder. <code>book</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.cloud.google.com/architecture/framework" rel="noopener noreferrer">Google Cloud Well-Architected Framework</a> - Principles and recommendations across six pillars, plus AI and industry perspectives. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.cloud.google.com/architecture/deployment-archetypes" rel="noopener noreferrer">Google Cloud Deployment Archetypes</a> - Comparison of zonal, regional, multi-regional, global, hybrid and multicloud archetypes with use cases and design considerations. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://serverlessland.com/patterns" rel="noopener noreferrer">Serverless Land Patterns</a> - Collection of serverless integration patterns with deployable templates. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://developers.cloudflare.com/reference-architecture/" rel="noopener noreferrer">Cloudflare Reference Architectures</a> - Reference architectures, diagrams and design guides for edge, serverless, AI and zero trust workloads. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html" rel="noopener noreferrer">AWS SaaS Lens</a> - Guidance on silo, pool and bridge tenant isolation patterns. <code>guide</code> <code>2023</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.finops.org/framework/" rel="noopener noreferrer">FinOps Framework</a> - The FinOps Foundation's operating model of capabilities for understanding and optimizing cloud cost. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://hackernoon.com/cloud-cost-hacking-fc35fd19985d" rel="noopener noreferrer">Cloud Cost Hacking</a> - Patterns for reducing cloud costs. <code>guide</code> <code>2019</code></li>
+</ul>
+
+<ul>
+<li><a href="https://architectelevator.com/book/cloudstrategy/" rel="noopener noreferrer">Cloud Strategy</a> - Gregor Hohpe's decision models for migration, multicloud and hybrid cloud architecture. <code>book</code> <code>2024</code></li>
+</ul>
+<h3><p>Microservices &amp; Distributed Systems</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://microservices.io/patterns/" rel="noopener noreferrer">Microservices.io</a> - Chris Richardson's pattern language for microservices, from service boundaries and sagas to deployment and observability. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.enterpriseintegrationpatterns.com/patterns/messaging/toc.html" rel="noopener noreferrer">Enterprise Integration Patterns</a> - The 65 messaging patterns from Hohpe and Woolf. <code>catalog</code> <code>2003</code></li>
+</ul>
+
+<ul>
+<li><a href="https://martinfowler.com/articles/patterns-of-distributed-systems/" rel="noopener noreferrer">Patterns of Distributed Systems</a> - Unmesh Joshi's catalog of consensus, replication and partitioning patterns. <code>catalog</code> <code>2023</code></li>
+</ul>
+
+<ul>
+<li><a href="https://builder.aws.com/learn/topics/builders-library" rel="noopener noreferrer">Amazon Builders' Library</a> - Articles by senior Amazon engineers on retries, backoff, load shedding, shuffle sharding, idempotency and safe deployments. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://jepsen.io/consistency" rel="noopener noreferrer">Jepsen Consistency Models</a> - Reference map of transactional and single-object consistency models and the anomalies each one permits. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://api-patterns.org/" rel="noopener noreferrer">Patterns for API Design</a> - Pattern language of 44 API design and evolution patterns. <code>catalog</code> <code>2022</code></li>
+</ul>
+
+<ul>
+<li><a href="https://google.aip.dev/general" rel="noopener noreferrer">Google API Improvement Proposals</a> - Google's numbered API design rules, including patterns for pagination, long-running operations, field masks and soft delete. <code>spec</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://opensource.zalando.com/restful-api-guidelines/" rel="noopener noreferrer">Zalando RESTful API and Event Guidelines</a> - Open rulebook for REST and event design covering compatibility, pagination, deprecation and event types. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://12factor.net/" rel="noopener noreferrer">The Twelve-Factor App</a> - Methodology for building portable, scalable service applications. <code>guide</code> <code>2011</code></li>
+</ul>
+<h3><p>Data &amp; Analytics</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://www.dedp.online/" rel="noopener noreferrer">Patterns of Data Engineering</a> - Simon Späti's in-progress online book on data engineering design patterns. <code>book</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/bartosz25/data-engineering-design-patterns-book" rel="noopener noreferrer">Data Engineering Design Patterns (⭐448)</a> - Runnable examples for each pattern in Bartosz Konieczny's O'Reilly book on ingestion, idempotency, data quality and observability. <code>book</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://developer.confluent.io/patterns/" rel="noopener noreferrer">Event Streaming Patterns</a> - Confluent's catalog of event, stream-processing, table and compositional patterns. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://beam.apache.org/documentation/patterns/overview/" rel="noopener noreferrer">Apache Beam Common Pipeline Patterns</a> - Official batch and streaming pipeline patterns for file processing, side inputs, state and timers, caching and rate limiting. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html" rel="noopener noreferrer">Airflow Best Practices</a> - Official Apache Airflow practices for writing, simplifying and testing orchestration DAGs. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.getdbt.com/best-practices" rel="noopener noreferrer">dbt Best Practices</a> - Guides on project structure, materializations, metrics, real-time data and change data capture. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/" rel="noopener noreferrer">Kimball Dimensional Modeling Techniques</a> - About 80 named techniques for fact tables, dimensions and slowly changing data. <code>catalog</code> <code>2013</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.datamesh-architecture.com/" rel="noopener noreferrer">Data Mesh Architecture</a> - Components, domain and ingestion patterns, and example tech stacks for data mesh. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://bitol-io.github.io/open-data-contract-standard/latest/" rel="noopener noreferrer">Open Data Contract Standard</a> - Linux Foundation standard for data contracts, covering schema, data quality, service levels and roles. <code>spec</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/introduction.html" rel="noopener noreferrer">Using Apache Iceberg on AWS</a> - Best practices for Iceberg read and write performance, storage, table maintenance and write concurrency. <code>guide</code> <code>2025</code></li>
+</ul>
+<h3><p>Databases</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://use-the-index-luke.com/" rel="noopener noreferrer">Use The Index, Luke</a> - Markus Winand's free guide to SQL indexing and query performance across the major databases. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://modern-sql.com/" rel="noopener noreferrer">Modern SQL</a> - Markus Winand's guide to newer SQL features and their use cases, with per-database support charts. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://wiki.postgresql.org/wiki/Don't_Do_This" rel="noopener noreferrer">PostgreSQL: Don't Do This</a> - Community list of PostgreSQL anti-patterns, each with why not and when it is acceptable. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://squawkhq.com/docs/rules" rel="noopener noreferrer">Squawk Rules</a> - The rules of a PostgreSQL migration linter, each documenting an unsafe schema change and its safe alternative. <code>tool</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/ankane/strong_migrations" rel="noopener noreferrer">Strong Migrations (⭐4.5k)</a> - Catalog of dangerous migration operations for PostgreSQL, MySQL and MariaDB, each with the safe way to do it. <code>tool</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://planetscale.com/learn/courses/mysql-for-developers/introduction/course-introduction" rel="noopener noreferrer">MySQL for Developers</a> - PlanetScale's free course on MySQL schema design, indexing and query patterns such as cursor pagination and deferred joins. <code>guide</code> <code>2023</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.mongodb.com/docs/manual/data-modeling/design-patterns/" rel="noopener noreferrer">MongoDB Schema Design Patterns</a> - Official documentation of MongoDB schema design patterns, with a companion anti-patterns section. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html" rel="noopener noreferrer">DynamoDB Data Modeling</a> - Official building-block patterns such as composite sort keys, sparse indexes and write sharding. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://redis.antirez.com/" rel="noopener noreferrer">Redis Patterns</a> - About 30 Redis patterns including distributed locking, rate limiting, delayed queues and vector search. <code>catalog</code> <code>living</code></li>
+</ul>
+<h3><p>DevOps, Containers &amp; Platform</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://k8spatterns.com/" rel="noopener noreferrer">Kubernetes Patterns</a> - Site for the O'Reilly book by Bilgin Ibryam and Roland Huß, with runnable examples for each pattern. <code>book</code> <code>2023</code></li>
+</ul>
+
+<ul>
+<li><a href="https://dora.dev/capabilities/" rel="noopener noreferrer">DORA Capability Catalog</a> - The technical, process and cultural capabilities that DORA research links to software delivery performance. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://beyond.minimumcd.org/" rel="noopener noreferrer">MinimumCD Practice Guide</a> - Phased migration path to continuous delivery with anti-patterns, defect fixes and a pipeline reference architecture. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://martinfowler.com/articles/branching-patterns.html" rel="noopener noreferrer">Patterns for Managing Source Code Branches</a> - Martin Fowler's catalog of branching and integration patterns. <code>catalog</code> <code>2020</code></li>
+</ul>
+
+<ul>
+<li><a href="https://infrastructure-as-code.com/" rel="noopener noreferrer">Infrastructure as Code</a> - Site for the third edition of Kief Morris's book of patterns for structuring, testing and delivering infrastructure. <code>book</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://github.com/cloudogu/gitops-patterns" rel="noopener noreferrer">GitOps Patterns (⭐369)</a> - Catalog of operator deployment, repository, promotion and wiring patterns for GitOps. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://slsa.dev/spec/v1.2/" rel="noopener noreferrer">SLSA</a> - Supply-chain security specification with build and source tracks, levels and a threat catalog. <code>spec</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://tag-app-delivery.cncf.io/whitepapers/platforms/" rel="noopener noreferrer">CNCF Platforms White Paper</a> - Capabilities and patterns of internal developer platforms. <code>paper</code> <code>2023</code></li>
+</ul>
+
+<ul>
+<li><a href="https://teamtopologies.com/key-concepts" rel="noopener noreferrer">Team Topologies Key Concepts</a> - The four team types and three interaction modes for organizing platform and stream-aligned teams. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://sre.google/sre-book/table-of-contents/" rel="noopener noreferrer">Google SRE Book</a> - Free book on reliability practices such as load balancing, overload handling and preventing cascading failures. <code>book</code> <code>2016</code></li>
+</ul>
+<h3><p>Security</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://cheatsheetseries.owasp.org/" rel="noopener noreferrer">OWASP Cheat Sheet Series</a> - Concise guidance on authentication, session management, input validation and many other topics. <code>guide</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://asvs.owasp.org/" rel="noopener noreferrer">OWASP Application Security Verification Standard</a> - Catalog of verifiable security requirements for designing, building and testing applications. <code>spec</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://top10.owasp.org/2025/" rel="noopener noreferrer">OWASP Top 10</a> - The ten most critical web application security risks. <code>catalog</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://top10proactive.owasp.org/" rel="noopener noreferrer">OWASP Top 10 Proactive Controls</a> - The ten security techniques every project should build in. <code>guide</code> <code>2024</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.opensecurityarchitecture.org/patterns/" rel="noopener noreferrer">Open Security Architecture</a> - More than 50 security architecture patterns mapped to NIST 800-53 controls. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://google.github.io/building-secure-and-reliable-systems/raw/toc.html" rel="noopener noreferrer">Building Secure and Reliable Systems</a> - Free Google book on designing for least privilege, understandability, resilience and recovery. <code>book</code> <code>2020</code></li>
+</ul>
+
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/207/final" rel="noopener noreferrer">NIST SP 800-207 Zero Trust Architecture</a> - Zero trust tenets, logical components, deployment models and use cases. <code>paper</code> <code>2020</code></li>
+</ul>
+
+<ul>
+<li><a href="https://tag-security.cncf.io/community/resources/security-whitepaper/v2/cloud-native-security-whitepaper/" rel="noopener noreferrer">CNCF Cloud Native Security Whitepaper</a> - Security controls across the develop, distribute, deploy and runtime phases of cloud native systems. <code>paper</code> <code>2022</code></li>
+</ul>
+
+<ul>
+<li><a href="https://d3fend.mitre.org/" rel="noopener noreferrer">MITRE D3FEND</a> - Knowledge graph of defensive countermeasures organized by tactics such as harden, detect, isolate and restore. <code>catalog</code> <code>living</code></li>
+</ul>
+
+<ul>
+<li><a href="https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html" rel="noopener noreferrer">AWS Well-Architected Security Pillar</a> - Best practices for identity, detection, data protection, infrastructure protection and incident response. <code>guide</code> <code>living</code></li>
+</ul>
+<h3><p>Books</p>
+</h3>
+<ul>
+<li>⭐ <a href="https://wickedlysmart.com/head-first-design-patterns/" rel="noopener noreferrer">Head First Design Patterns</a> - Visual, beginner-friendly introduction to the core patterns. <code>book</code> <code>2020</code></li>
+</ul>
+
+<ul>
+<li><a href="https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610" rel="noopener noreferrer">Design Patterns: Elements of Reusable Object-Oriented Software</a> - The original catalog of 23 patterns. <code>book</code> <code>1994</code></li>
+</ul>
+
+<ul>
+<li><a href="https://books.google.com/books/about/Agentic_Design_Patterns.html?id=QqR20QEACAAJ" rel="noopener noreferrer">Agentic Design Patterns</a> - Antonio Gulli's book of 21 agent patterns, one chapter each, with code. <code>book</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://nealford.com/books/sapa.html" rel="noopener noreferrer">Software Architecture Patterns, Antipatterns, and Pitfalls</a> - Richards, Ford and Gandhi's catalog of about 25 architecture patterns plus antipatterns and pitfalls, each rated on its trade-offs. <code>book</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://fundamentalsofsoftwarearchitecture.com/" rel="noopener noreferrer">Fundamentals of Software Architecture</a> - Richards and Ford's survey of architecture styles and characteristics, in its second edition. <code>book</code> <code>2025</code></li>
+</ul>
+
+<ul>
+<li><a href="https://vladikk.com/page/books/" rel="noopener noreferrer">Learning Domain-Driven Design</a> - Vlad Khononov's guide to the strategic and tactical patterns of domain-driven design. <code>book</code> <code>2021</code></li>
+</ul>
+
+<ul>
+<li><a href="https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html" rel="noopener noreferrer">Designing Data-Intensive Applications</a> - Kleppmann and Riccomini's reference on replication, partitioning, transactions and stream processing, in its second edition. <code>book</code> <code>2026</code></li>
+</ul>
+
+<ul>
+<li><a href="https://pragprog.com/titles/mnee2/release-it-second-edition/" rel="noopener noreferrer">Release It!</a> - Michael Nygard's stability patterns and anti-patterns for production systems. <code>book</code> <code>2018</code></li>
+</ul>
+
+<ul>
+<li><a href="https://samnewman.io/books/building_microservices_2nd_edition/" rel="noopener noreferrer">Building Microservices</a> - Sam Newman's guide to microservice design. <code>book</code> <code>2021</code></li>
+</ul>
+
+<ul>
+<li><a href="https://pragprog.com/titles/bksqla/sql-antipatterns/" rel="noopener noreferrer">SQL Antipatterns</a> - Bill Karwin's catalog of common database design and query mistakes. <code>book</code> <code>2022</code></li>
 </ul>
 <h2><a href="https://www.trackawesomelist.com/2022/41/">Oct 10 - Oct 16, 2022</a></h2><h3><p>General Architecture</p>
 </h3>
 <ul>
-<li><a href="https://patterns.innersourcecommons.org/" rel="noopener noreferrer">InnerSource Patterns</a> - Patterns for implementing InnerSource, the use of open source principles and practices for software development within the confines of an organization.</li>
+<li><a href="https://patterns.innersourcecommons.org/" rel="noopener noreferrer">InnerSource Patterns</a> - Patterns for applying open source practices inside an organization. <code>catalog</code> <code>living</code></li>
 </ul>
-<h2><a href="https://www.trackawesomelist.com/2022/26/">Jun 27 - Jul 03, 2022</a></h2><h3><p>Books</p>
+<h2><a href="https://www.trackawesomelist.com/2018/23/">Jun 04 - Jun 10, 2018</a></h2><h3><p>Other Awesome Lists</p>
 </h3>
 <ul>
-<li><a href="https://www.manning.com/books/designing-microservices" rel="noopener noreferrer">Designing Microservices</a></li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2021/23/">Jun 07 - Jun 13, 2021</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>Rust<ul>
-<li><a href="https://rust-unofficial.github.io/patterns/" rel="noopener noreferrer">design-patterns</a></li>
-</ul>
-</li>
-</ul>
-<h3><p>Cloud Architecture</p>
-</h3>
-<ul>
-<li><a href="https://d1.awsstatic.com/whitepapers/saas-tenant-isolation-strategies.pdf" rel="noopener noreferrer">saas tenant isolation strategies</a> - Isolating Resources in a Multi-Tenant Environment</li>
-</ul>
-
-<ul>
-<li><a href="https://www.nagarro.com/en/blog/architectural-design-patterns-aws-multi-tenancy" rel="noopener noreferrer">design patterns for multi-tenancy</a> - Architectural design patterns for multi-tenancy on AWS</li>
-</ul>
-<h3><p>Databases and Storage</p>
-</h3>
-<ul>
-<li>SQL<ul>
-<li><a href="https://docs.microsoft.com/en-us/azure/sql-database/saas-tenancy-app-design-patterns" rel="noopener noreferrer">database tenancy patterns</a> - Multi-tenant SaaS database tenancy patterns</li>
-<li><a href="http://www.databaseanswers.org/data_models" rel="noopener noreferrer">databaseanswers</a> -  Industry-specific SQL Data Models in 50 categories.</li>
-<li><a href="http://database-programmer.blogspot.com/2008/01/table-design-patterns.html" rel="noopener noreferrer">database-programmer</a> - Table-design-patterns.</li>
-<li><a href="https://www.red-gate.com/simple-talk/sql/database-administration/five-simple-database-design-errors-you-should-avoid" rel="noopener noreferrer">red-gate</a> -  five simple database design errors you should avoid.</li>
-<li><a href="https://www.talend.com/blog/2017/05/05/data-model-design-best-practices-part-1" rel="noopener noreferrer">talend</a> - Data model design best practices.</li>
-<li><a href="https://github.com/jarulraj/sqlcheck" rel="noopener noreferrer">sqlcheck (⭐2.5k)</a> - Anti-patterns in SQL queries.</li>
-<li><a href="https://aws.amazon.com/blogs/big-data/etl-and-elt-design-patterns-for-lake-house-architecture-using-amazon-redshift-part-1/" rel="noopener noreferrer">Data warehouse patterns</a> - ETL and ELT design patterns for lake house architecture using Amazon Redshift</li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>NOSQL<ul>
-<li><a href="https://www.ebayinc.com/stories/blogs/tech/practical-nosql-resilience-design-pattern-for-the-enterprise" rel="noopener noreferrer">nosql resilience patterns</a> - Practical NoSQL resilience design pattern for the enterprise.</li>
-<li><a href="https://dzone.com/articles/introduction-nosql-patterns" rel="noopener noreferrer">nosql-patterns</a> - Pragmatic Programming Techniques.</li>
-<li><a href="https://dzone.com/articles/mongodb-design-patterns" rel="noopener noreferrer">mongodb</a> - Mongodb design patterns.</li>
-<li><a href="http://shop.oreilly.com/product/0636920027041.do" rel="noopener noreferrer">MongoDB Applied Design Patterns</a></li>
-<li><a href="https://amazon-dynamodb-labs.com/design-patterns.html" rel="noopener noreferrer">DynamoDB design patterns</a>- Advanced design patterns for Amazon DynamoDB</li>
-<li><a href="https://redislabs.com/redis-best-practices/introduction/" rel="noopener noreferrer">Redis applied design patterns</a> - Redis Applied Design Patterns book</li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Storage<ul>
-<li><a href="https://aws.amazon.com/blogs/storage/comparing-your-on-premises-storage-patterns-with-aws-storage-services/" rel="noopener noreferrer">storage patterns</a>- Comparing your on-premises storage patterns with AWS Storage services</li>
-<li><a href="https://d1.awsstatic.com/whitepapers/AmazonS3BestPractices.pdf" rel="noopener noreferrer">S3 Design Patterns</a> - Best Practices Design Patterns: Optimizing Amazon S3 Performance</li>
-</ul>
-</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2021/22/">May 31 - Jun 06, 2021</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>Java<ul>
-<li><a href="https://sourcemaking.com/design_patterns" rel="noopener noreferrer">sourcemaking</a> - patterns and anti patterns.</li>
-<li><a href="https://www.oodesign.com/" rel="noopener noreferrer">oodesign</a>  - patterns catalog with UML diagrams.</li>
-<li><a href="https://github.com/iluwatar/java-design-patterns" rel="noopener noreferrer">design-patterns (⭐92k)</a></li>
-<li><a href="https://github.com/HugoMatilla/Effective-JAVA-Summary" rel="noopener noreferrer">effective-java patterns (⭐1.5k)</a> - patterns from the Effective Java book.</li>
-<li><a href="https://java-design-patterns.com/patterns/" rel="noopener noreferrer">Design patterns implemented in Java</a></li>
-<li><a href="https://www.amazon.com/Effective-Java-3rd-Joshua-Bloch/dp/0134685997/ref=pd_sim_14_7" rel="noopener noreferrer">Effective-Java-3rd-Joshua-Bloch</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Node<ul>
-<li><a href="https://github.com/nimit95/Real-world-Design-Patterns-Node-JS" rel="noopener noreferrer">Real world design patterns with Node.js (⭐406)</a></li>
-<li><a href="https://www.packtpub.com/web-development/nodejs-design-patterns-second-edition" rel="noopener noreferrer">Node.js Design Patterns</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Python<ul>
-<li><a href="https://github.com/faif/python-patterns" rel="noopener noreferrer">design-patterns (⭐42k)</a></li>
-<li><a href="https://github.com/tylerlaberge/PyPattyrn" rel="noopener noreferrer">PyPattyrn (⭐2.3k)</a> - A simple library for implementing common design patterns.</li>
-<li><a href="https://python-patterns.guide/" rel="noopener noreferrer">Python Design Patterns</a></li>
-<li><a href="https://refactoring.guru/design-patterns/python" rel="noopener noreferrer">Design Patterns in Python</a></li>
-<li><a href="https://arunrocks.com/static/book/django-design-patterns-best-practices-2-ed" rel="noopener noreferrer">Django Design Patterns and Best Practices</a></li>
-</ul>
-</li>
-</ul>
-<h3><p>Serverless Architecture</p>
-</h3>
-<ul>
-<li><a href="https://serverlessland.com/patterns" rel="noopener noreferrer">serverless-patterns-collection</a> - Serverless Patterns Collection.</li>
-</ul>
-
-<ul>
-<li><a href="https://www.packtpub.com/free-ebook/serverless-design-patterns-and-best-practices/9781788620642" rel="noopener noreferrer">serverless-design-patterns-and-best-practices</a></li>
-</ul>
-<h3><p>DevOps &amp; containers</p>
-</h3>
-<ul>
-<li><a href="https://k8spatterns.io/" rel="noopener noreferrer">kubernetes patterns book</a></li>
-</ul>
-
-<ul>
-<li><a href="https://cdkpatterns.com/" rel="noopener noreferrer">cdk patterns</a> - cdk patterns.</li>
-</ul>
-
-<ul>
-<li><a href="https://awscdk.io/" rel="noopener noreferrer">CDK Construct Catalog</a> - CDK construct catalog.</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2021/15/">Apr 12 - Apr 18, 2021</a></h2><h3><p>Books</p>
-</h3>
-<ul>
-<li><a href="https://www.manning.com/books/spring-boot-in-practice" rel="noopener noreferrer">Spring Boot in Practice</a></li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2021/9/">Mar 01 - Mar 07, 2021</a></h2><h3><p>Micro services &amp; Distributed Systems</p>
-</h3>
-<ul>
-<li><a href="https://martinfowler.com/articles/patterns-of-distributed-systems/" rel="noopener noreferrer">martinfowler</a> - Patterns of Distributed Systems.</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2021/5/">Feb 01 - Feb 07, 2021</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>C#<ul>
-<li><a href="https://github.com/abishekaditya/DesignPatterns" rel="noopener noreferrer">design-patterns (⭐2.7k)</a></li>
-<li><a href="https://github.com/anupavanm/csharp-design-patterns-for-humans" rel="noopener noreferrer">design-patterns-for-human (⭐1.4k)</a> - ultra simplified explanation to design patterns.</li>
-<li><a href="https://github.com/nemanjarogic/DesignPatternsLibrary" rel="noopener noreferrer">Design Patterns Library (⭐2.1k)</a></li>
-</ul>
-</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2020/27/">Jul 06 - Jul 12, 2020</a></h2><h3><p>Serverless Architecture</p>
-</h3>
-<ul>
-<li><a href="https://www.jeremydaly.com/serverless-reference-architectures//" rel="noopener noreferrer">serverless-reference-architectures</a> - serverless microservice patterns with deployment scripts.</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2020/23/">Jun 08 - Jun 14, 2020</a></h2><h3><p>Serverless Architecture</p>
-</h3>
-<ul>
-<li><a href="https://www.jeremydaly.com/serverless-microservice-patterns-for-aws/" rel="noopener noreferrer">serverless patterns</a> - serverless microservice patterns for aws.</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2020/17/">Apr 27 - May 03, 2020</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>Vue.js<ul>
-<li><a href="https://learn-vuejs.github.io/vue-patterns/" rel="noopener noreferrer">Vue Patterns</a> - Useful Vue patterns, techniques, tips and tricks and curated helpful links.</li>
-</ul>
-</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2019/31/">Aug 05 - Aug 11, 2019</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>React<ul>
-<li><a href="http://krasimirtsonev.com/blog/article/react-js-in-design-patterns" rel="noopener noreferrer">design-patterns</a></li>
-<li><a href="https://github.com/vasanthk/react-bits" rel="noopener noreferrer">react-bits (⭐17k)</a></li>
-<li><a href="https://reactpatterns.com" rel="noopener noreferrer">reactpatterns.com</a></li>
-</ul>
-</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2019/29/">Jul 22 - Jul 28, 2019</a></h2><h3><p>Books</p>
-</h3>
-<ul>
-<li><a href="https://www.manning.com/books/object-design-style-guide" rel="noopener noreferrer">Object Design Style Guide</a></li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2019/15/">Apr 15 - Apr 21, 2019</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>AngularJS<ul>
-<li><a href="https://github.com/mgechev/angularjs-in-patterns" rel="noopener noreferrer">design patterns (⭐2k)</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>JavaScript<ul>
-<li><a href="https://github.com/ziyasal/design-patterns-and-idioms-in-es6" rel="noopener noreferrer">es6 design patterns (⭐353)</a></li>
-<li><a href="https://github.com/sohamkamani/javascript-design-patterns-for-humans" rel="noopener noreferrer">humans (⭐4.4k)</a> - ultra simplified explanation to design patterns.</li>
-<li><a href="https://github.com/nnupoor/js_designpatterns" rel="noopener noreferrer">design-patterns (⭐31)</a></li>
-<li><a href="https://addyosmani.com/resources/essentialjsdesignpatterns/book" rel="noopener noreferrer">design patterns by addy osmani</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Scala<ul>
-<li><a href="https://github.com/josephguan/scala-design-patterns" rel="noopener noreferrer">design-patterns (⭐204)</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>TypeScript<ul>
-<li><a href="https://github.com/torokmark/design_patterns_in_typescript" rel="noopener noreferrer">design-patterns (⭐5.3k)</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>UML<ul>
-<li><a href="http://www.mcdonaldland.info/2007/11/28/40" rel="noopener noreferrer">design-patterns quick reference</a></li>
-<li><a href="https://www.slideshare.net/hustwj/design-patterns-cheat-sheet" rel="noopener noreferrer">design-patterns cheat-sheet</a></li>
-</ul>
-</li>
-</ul>
-<h3><p>Cloud Architecture</p>
-</h3>
-<ul>
-<li><a href="https://hackernoon.com/cloud-cost-hacking-fc35fd19985d" rel="noopener noreferrer">Cloud cost hacking</a> - Patterns for reducing cloud costs.</li>
-</ul>
-<h3><p>DevOps &amp; containers</p>
-</h3>
-<ul>
-<li><a href="https://github.com/ro14nd-talks/kubernetes-patterns" rel="noopener noreferrer">kubernetes patterns (⭐32)</a> - Presentation around the book kubernetes paterns.</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2018/31/">Jul 30 - Aug 05, 2018</a></h2><h3><p>General Architecture</p>
-</h3>
-<ul>
-<li><a href="https://martinfowler.com/eaaCatalog" rel="noopener noreferrer">martin fowler</a> - Catalog of Patterns of Enterprise Application Architecture.</li>
-</ul>
-<h3><p>Cloud Architecture</p>
-</h3>
-<ul>
-<li><a href="https://docs.microsoft.com/en-us/azure/architecture/patterns" rel="noopener noreferrer">Azure cloud design patterns</a> - Building reliable, scalable, secure applications in the cloud.</li>
-</ul>
-
-<ul>
-<li><a href="http://www.cloudcomputingpatterns.org" rel="noopener noreferrer">cloud computing patterns</a> - Cloud Computing Patterns.</li>
-</ul>
-
-<ul>
-<li><a href="https://gcp.solutions" rel="noopener noreferrer">Google Cloud Solutions</a> - Real business cases solutions with diagrams on GCP.</li>
-</ul>
-<h3><p>Serverless Architecture</p>
-</h3>
-<ul>
-<li><a href="https://thenewstack.io/serverless-architecture-five-design-patterns" rel="noopener noreferrer">serverless architecture</a> - Serverless Architecture: Five Design Patterns.</li>
-</ul>
-
-<ul>
-<li><a href="https://freecontent.manning.com/patterns-for-solving-problems-in-serverless-architectures" rel="noopener noreferrer">solving problems in serverless</a> - Patterns for Solving Problems in Serverless Architectures.</li>
-</ul>
-<h3><p>Micro services &amp; Distributed Systems</p>
-</h3>
-<ul>
-<li><a href="https://12factor.net" rel="noopener noreferrer">12factor</a> - The twelve-factor methodology.</li>
-</ul>
-
-<ul>
-<li><a href="http://tech.forter.com/comparing-message-queue-architectures-on-aws" rel="noopener noreferrer">message-queues</a> - Comparing-message-queue-architectures.</li>
-</ul>
-<h3><p>Big Data</p>
-</h3>
-<ul>
-<li><a href="https://highlyscalable.wordpress.com/2012/02/01/mapreduce-patterns" rel="noopener noreferrer">mapreduce-patterns</a> - Map-reduce patterns.</li>
-</ul>
-
-<ul>
-<li><a href="https://iwringer.wordpress.com/2015/08/03/patterns-for-streaming-realtime-analytics" rel="noopener noreferrer">streaming-realtime-analytics</a> - 13 Stream Processing Patterns for building Streaming and Realtime Applications.</li>
-</ul>
-<h3><p>DevOps &amp; containers</p>
-</h3>
-<ul>
-<li><a href="https://vitalflux.com/container-design-patterns-kubernetes-pods-design" rel="noopener noreferrer">container-design-patterns</a> - Container Design Patterns for Kubernetes Pods Design.</li>
-</ul>
-<h3><p>Front-End Development</p>
-</h3>
-<ul>
-<li><a href="http://ui-patterns.com" rel="noopener noreferrer">user Interface</a> - User Interface Design patterns.</li>
-</ul>
-
-<ul>
-<li><a href="http://clubmate.fi/oocss-acss-bem-smacss-what-are-they-what-should-i-use" rel="noopener noreferrer">oocss-acss-bem-smacss</a> - OOCSS, ACSS, BEM, SMACSS: what are they? What should I use?</li>
-</ul>
-<h3><p>Books</p>
-</h3>
-<ul>
-<li><a href="https://arunrocks.com/static/book/django-design-patterns-best-practices-2-ed" rel="noopener noreferrer">Django Design Patterns and Best Practices</a></li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2018/28/">Jul 09 - Jul 15, 2018</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>Go<ul>
-<li><a href="https://github.com/tmrts/go-patterns" rel="noopener noreferrer">design-patterns (⭐27k)</a></li>
-</ul>
-</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2018/27/">Jul 02 - Jul 08, 2018</a></h2><h3><p>Front-End Development</p>
-</h3>
-<ul>
-<li><a href="https://bradfrost.github.io/this-is-responsive/patterns.html#layout" rel="noopener noreferrer">responsive design patterns</a> - A collection of patterns and modules for responsive designs.</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2018/26/">Jun 25 - Jul 01, 2018</a></h2><h3><p>General Architecture</p>
-</h3>
-<ul>
-<li><a href="https://dzone.com/articles/scalable-system-design" rel="noopener noreferrer">scalable System Design Patterns</a> - Scalable system design techniques.</li>
-</ul>
-<h3><p>Micro services &amp; Distributed Systems</p>
-</h3>
-<ul>
-<li><a href="http://microservices.io/patterns" rel="noopener noreferrer">microservices</a> - A pattern language for microservices.</li>
-</ul>
-
-<ul>
-<li><a href="http://www.enterpriseintegrationpatterns.com/patterns/messaging/toc.html" rel="noopener noreferrer">enterprise Integration Patterns</a> - Patterns and Best Practices for Enterprise Integration.</li>
-</ul>
-<h3><p>DevOps &amp; containers</p>
-</h3>
-<ul>
-<li><a href="https://github.com/gravitational/workshop/blob/master/k8sprod.md" rel="noopener noreferrer">kubernetes (⭐2k)</a> - Kubernetes Production Patterns.</li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2018/24/">Jun 11 - Jun 17, 2018</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>Closure<ul>
-<li><a href="https://arturoherrero.com/closure-design-patterns/" rel="noopener noreferrer">design-patterns</a></li>
-</ul>
-</li>
-</ul>
-<h3><p>General Architecture</p>
-</h3>
-<ul>
-<li><a href="https://medium.com/becloudy/architecting-for-reliability-part-1-concepts-17028343089" rel="noopener noreferrer">architecting-for-reliability</a> - Architecting for Reliability Part 1/3.</li>
-</ul>
-<h3><p>DevOps &amp; containers</p>
-</h3>
-<ul>
-<li><a href="https://stackoverflow.com/questions/78497/design-patterns-or-best-practices-for-shell-scripts" rel="noopener noreferrer">best-practices-for-shell-scripts</a> - Best practices for shell scripts.</li>
-</ul>
-<h3><p>Front-End Development</p>
-</h3>
-<ul>
-<li>[front-End Architecture]<ul>
-<li><a href="https://proandroiddev.com/mvc-mvp-mvvm-clean-viper-redux-mvi-prnsaaspfruicc-building-abstractions-for-the-sake-of-building-18459ab89386" rel="noopener noreferrer">mv*</a> - MVC/MVP/MVVM/CLEAN/VIPER/REDUX/MVI/PRNSAASPFRUICC.</li>
-<li><a href="https://martinfowler.com/eaaDev/uiArchs.html" rel="noopener noreferrer">martinfowler</a> - GUI Architectures.</li>
-</ul>
-</li>
-</ul>
-<h3><p>Security</p>
-</h3>
-<ul>
-<li><a href="https://www.martinfowler.com/articles/web-security-basics.html" rel="noopener noreferrer">martinfowler</a> - Web-security-basics.</li>
-</ul>
-<h3><p>Books</p>
-</h3>
-<ul>
-<li><a href="https://www.packtpub.com/web-development/nodejs-design-patterns-second-edition" rel="noopener noreferrer">Node.js Design Patterns</a></li>
-</ul>
-
-<ul>
-<li><a href="https://github.com/munificent/game-programming-patterns" rel="noopener noreferrer">Game Programming Patterns (⭐4.3k)</a></li>
-</ul>
-<h2><a href="https://www.trackawesomelist.com/2018/23/">Jun 04 - Jun 10, 2018</a></h2><h3><p>Programming Language Design Patterns</p>
-</h3>
-<ul>
-<li>C++<ul>
-<li><a href="http://www.vincehuston.org/dp/" rel="noopener noreferrer">design-patterns</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Kotlin<ul>
-<li><a href="https://github.com/dbacinski/Design-Patterns-In-Kotlin" rel="noopener noreferrer">design-patterns (⭐6k)</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>PHP<ul>
-<li><a href="https://github.com/kamranahmedse/design-patterns-for-humans" rel="noopener noreferrer">humans (⭐47k)</a> - ultra simplified explanation to design patterns.</li>
-<li><a href="https://github.com/domnikl/DesignPatternsPHP" rel="noopener noreferrer">design-patterns (⭐22k)</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Ruby<ul>
-<li><a href="https://github.com/davidgf/design-patterns-in-ruby" rel="noopener noreferrer">design-patterns (⭐2.5k)</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Swift<ul>
-<li><a href="https://github.com/ochococo/Design-Patterns-In-Swift" rel="noopener noreferrer">design-patterns (⭐15k)</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Elixir<ul>
-<li><p><a href="https://github.com/joshnuss/design-patterns-in-elixir" rel="noopener noreferrer">design-patterns (⭐634)</a></p>
-</li>
-<li><p><a href="https://mattpruitt.com/articles/the-pipeline" rel="noopener noreferrer">the-pipeline</a> - The Pipeline is defined by a collection of functions that take a data structure as an argument and return the same type of data structure</p>
-</li>
-</ul>
-</li>
-</ul>
-<h3><p>Books</p>
-</h3>
-<ul>
-<li><a href="https://www.amazon.com/Design-Patterns-Elements-Reusable-Object-Oriented/dp/0201633612/ref=sr_1_4?s=books&amp;ie=UTF8&amp;qid=1528136036&amp;sr=1-4&amp;keywords=design+patterns" rel="noopener noreferrer">Design-Patterns-Elements-Reusable-Object-Oriented</a></li>
-</ul>
-
-<ul>
-<li><a href="http://shop.oreilly.com/product/0636920027041.do" rel="noopener noreferrer">MongoDB Applied Design Patterns</a></li>
-</ul>
-
-<ul>
-<li><a href="https://www.amazon.com/Head-First-Design-Patterns-Brain-Friendly/dp/0596007124/ref=pd_sim_14_4" rel="noopener noreferrer">Head-First-Design-Patterns-Brain-Friendly</a></li>
-</ul>
-
-<ul>
-<li><a href="https://www.amazon.com/Effective-Java-3rd-Joshua-Bloch/dp/0134685997/ref=pd_sim_14_7" rel="noopener noreferrer">Effective-Java-3rd-Joshua-Bloch</a></li>
-</ul>
-<h3><p>General Architecture</p>
-</h3>
-<ul>
-<li><a href="https://towardsdatascience.com/10-common-software-architectural-patterns-in-a-nutshell-a0b47a1e9013" rel="noopener noreferrer">10 common architectural patterns</a> - 10 Common software architectural patterns in a nutshell.</li>
-</ul>
-
-<ul>
-<li><a href="https://www.reactivedesignpatterns.com/categories.html" rel="noopener noreferrer">reactive design patterns</a> - This website accompanies the book Reactive Design Patterns by Roland Kuhn.</li>
-</ul>
-
-<ul>
-<li><a href="https://github.com/donnemartin/system-design-primer" rel="noopener noreferrer">system-design-primer (⭐311k)</a> - Design large-scale systems.</li>
-</ul>
-<h3><p>Cloud Architecture</p>
-</h3>
-<ul>
-<li><a href="http://en.clouddesignpattern.org/index.php/Main_Page" rel="noopener noreferrer">AWS cloud design patterns</a> - The AWS Cloud Design Patterns (CDP).</li>
-</ul>
-<h3><p>Micro services &amp; Distributed Systems</p>
-</h3>
-<ul>
-<li><a href="https://www.oreilly.com/ideas/microservices-antipatterns-and-pitfalls" rel="noopener noreferrer">microservices-anti patterns</a> - Microservices antipatterns and pitfalls.</li>
-</ul>
-
-<ul>
-<li><a href="https://dzone.com/articles/patterns-for-microservices-sync-vs-async" rel="noopener noreferrer">microservices-sync-vs-async</a> - Microservices patterns, synchronous and asynchronous.</li>
-</ul>
-<h3><p>Internet of things</p>
-</h3>
-<ul>
-<li><a href="https://dzone.com/articles/strengths-and-weaknesses-of-iot-communication-patterns" rel="noopener noreferrer">iot-communication-patterns</a> - Strengths and Weaknesses of IoT Communication Patterns.</li>
-</ul>
-
-<ul>
-<li><a href="https://community.arm.com/iot/b/blog/posts/design-patterns-for-an-internet-of-things" rel="noopener noreferrer">design-patterns-for-iot</a> - A Design Pattern Framework for IoT Architecture.</li>
-</ul>
-<h3><p>DevOps &amp; containers</p>
-</h3>
-<ul>
-<li><a href="https://l0rd.github.io/containerspatterns" rel="noopener noreferrer">containerspatterns</a> - There are a Thousand Ways to Use Containers.</li>
-</ul>
-<h3><p>Mobile</p>
-</h3>
-<ul>
-<li>IOS<ul>
-<li><a href="https://medium.com/ios-os-x-development/ios-architecture-patterns-ecba4c38de52" rel="noopener noreferrer">ios-architecture-patterns</a></li>
-</ul>
-</li>
-</ul>
-
-<ul>
-<li>Android<ul>
-<li><p><a href="https://www.raywenderlich.com/109843/common-design-patterns-for-android" rel="noopener noreferrer">design-patterns-for-android</a> -  Common Design Patterns for Android.</p>
-</li>
-<li><p><a href="https://academy.realm.io/posts/eric-maxwell-mvc-mvp-and-mvvm-on-android" rel="noopener noreferrer">mvc-mvp-and-mvvm</a> -  The MVC, MVP, and MVVM Smackdown.</p>
-</li>
-</ul>
-</li>
-</ul>
-<h3><p>Front-End Development</p>
-</h3>
-<ul>
-<li><a href="https://github.com/AllThingsSmitty/css-protips" rel="noopener noreferrer">css-protips (⭐29k)</a> - A collection of tips to help take your CSS skills pro.</li>
-</ul>
-<h3><p>Security</p>
-</h3>
-<ul>
-<li><a href="http://www.opensecurityarchitecture.org/cms/library/patternlandscape" rel="noopener noreferrer">opensecurityarchitecture</a> - Security Architecture Patterns.</li>
-</ul>
-
-<ul>
-<li><a href="https://www.infoq.com/articles/cloud-security-architecture-intro" rel="noopener noreferrer">cloud-security</a> - Cloud security architecture intro.</li>
-</ul>
-
-<ul>
-<li><a href="https://www.owasp.org/index.php/Security_by_Design_Principles" rel="noopener noreferrer">owasp</a> - Security by Design Principles.</li>
-</ul>
-
-<ul>
-<li><a href="https://docs.microsoft.com/en-us/azure/security/security-best-practices-and-patterns" rel="noopener noreferrer">azure-security</a> - Azure security best practices and patterns.</li>
-</ul>
-<h3><p>Other Awesome Lists</p>
-</h3>
-<ul>
-<li>Other amazingly awesome lists can be found in the <a href="https://github.com/sindresorhus/awesome" rel="noopener noreferrer">awesome (⭐381k)</a> list.</li>
+<li>Other amazingly awesome lists can be found in the <a href="https://github.com/sindresorhus/awesome" rel="noopener noreferrer">awesome (⭐550k)</a> list.</li>
 </ul>
 <h3><p>Contributing</p>
 </h3>
@@ -549,5 +820,47 @@
 </ul>
 
     </main>
+    
+    <script>
+      (function() {
+        const toggle = document.getElementById('theme-toggle');
+        const icon = toggle.querySelector('.theme-icon');
+        const html = document.documentElement;
+        const main = document.querySelector('main');
+        
+        // Get saved theme or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        
+        function setTheme(theme) {
+          const colorMode = theme === 'dark' ? 'dark' : 'light';
+          
+          html.setAttribute('data-theme', theme);
+          html.setAttribute('data-color-mode', colorMode);
+          main.setAttribute('data-color-mode', colorMode);
+          
+          // Force background colors
+          if (theme === 'dark') {
+            html.style.backgroundColor = '#0d1117';
+            document.body.style.backgroundColor = '#0d1117';
+          } else {
+            html.style.backgroundColor = '#ffffff';
+            document.body.style.backgroundColor = '#ffffff';
+          }
+          
+          icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+          localStorage.setItem('theme', theme);
+        }
+        
+        // Set initial theme
+        setTheme(currentTheme);
+        
+        // Toggle theme on button click
+        toggle.addEventListener('click', () => {
+          const current = localStorage.getItem('theme') || 'light';
+          const next = current === 'light' ? 'dark' : 'light';
+          setTheme(next);
+        });
+      })();
+    </script>
   </body>
 </html>
