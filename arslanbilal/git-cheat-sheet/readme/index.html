@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    <title>Git Cheat Sheet (arslanbilal/git-cheat-sheet) Overview - Track Awesome List</title>
+    <meta property="og:url" content="https://www.trackawesomelist.com/arslanbilal/git-cheat-sheet/readme/" />
+    <meta property="og:type" content="summary" />
+    <meta property="og:title" content="Git Cheat Sheet Overview" />
+    <meta property="og:description" content=":octocat: git and git flow cheat sheet" />
+    <meta property="og:site_name" content="Track Awesome List" />
+    <script>
+      // Apply theme BEFORE any CSS loads to prevent flash
+      (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        const html = document.documentElement;
+        
+        if (theme === 'dark') {
+          html.setAttribute('data-theme', 'dark');
+          html.setAttribute('data-color-mode', 'dark');
+          // Force dark background immediately
+          html.style.backgroundColor = '#0d1117';
+          document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.backgroundColor = '#0d1117';
+          });
+        } else {
+          html.setAttribute('data-color-mode', 'light');
+        }
+      })();
+    </script>
+    <style>
+      /* Light mode variables */
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #24292f;
+        --toggle-bg: #f6f8fa;
+        --toggle-border: #d0d7de;
+      }
+      
+      /* Dark mode variables */
+      [data-theme="dark"] {
+        --bg-color: #0d1117;
+        --text-color: #c9d1d9;
+        --toggle-bg: #21262d;
+        --toggle-border: #30363d;
+      }
+      
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-color) !important;
+        color: var(--text-color);
+      }
+      
+      main {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: 1em 0.5em 0 0.5em;
+        min-height: 100vh;
+        background-color: var(--bg-color) !important;
+      }
+      
+      /* Force dark backgrounds on markdown-body */
+      [data-theme="dark"] .markdown-body {
+        background-color: #0d1117 !important;
+        color: #c9d1d9;
+      }
+      
+      /* Toggle switch styles */
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: var(--toggle-bg);
+        border: 1px solid var(--toggle-border);
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      
+      .theme-toggle:hover {
+        opacity: 0.8;
+      }
+      
+      .theme-toggle:active {
+        transform: scale(0.95);
+      }
+      
+      :root,[data-color-mode=light][data-light-theme=light],[data-color-mode=dark][data-dark-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}@media (prefers-color-scheme:light){[data-color-mode=auto][data-light-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}}@media (prefers-color-scheme:dark){[data-color-mode=auto][data-dark-theme=light]{--color-canvas-default-transparent:rgba(255,255,255,0);--color-prettylights-syntax-comment:#6e7781;--color-prettylights-syntax-constant:#0550ae;--color-prettylights-syntax-entity:#8250df;--color-prettylights-syntax-storage-modifier-import:#24292f;--color-prettylights-syntax-entity-tag:#116329;--color-prettylights-syntax-keyword:#cf222e;--color-prettylights-syntax-string:#0a3069;--color-prettylights-syntax-variable:#953800;--color-prettylights-syntax-string-regexp:#116329;--color-prettylights-syntax-constant-other-reference-link:#0a3069;--color-fg-default:#24292f;--color-fg-muted:#57606a;--color-canvas-default:#fff;--color-canvas-subtle:#f6f8fa;--color-border-default:#d0d7de;--color-border-muted:#d8dee4;--color-neutral-muted:rgba(175,184,193,.2);--color-accent-fg:#0969da;--color-accent-emphasis:#0969da;--color-danger-fg:#cf222e}}[data-color-mode=light][data-light-theme=dark],[data-color-mode=dark][data-dark-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}@media (prefers-color-scheme:light){[data-color-mode=auto][data-light-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}}@media (prefers-color-scheme:dark){[data-color-mode=auto][data-dark-theme=dark]{--color-canvas-default-transparent:rgba(13,17,23,0);--color-prettylights-syntax-comment:#8b949e;--color-prettylights-syntax-constant:#79c0ff;--color-prettylights-syntax-entity:#d2a8ff;--color-prettylights-syntax-storage-modifier-import:#c9d1d9;--color-prettylights-syntax-entity-tag:#7ee787;--color-prettylights-syntax-keyword:#ff7b72;--color-prettylights-syntax-string:#a5d6ff;--color-prettylights-syntax-variable:#ffa657;--color-prettylights-syntax-string-regexp:#7ee787;--color-prettylights-syntax-constant-other-reference-link:#a5d6ff;--color-fg-default:#c9d1d9;--color-fg-muted:#8b949e;--color-canvas-default:#0d1117;--color-canvas-subtle:#161b22;--color-border-default:#30363d;--color-border-muted:#21262d;--color-neutral-muted:rgba(110,118,129,.4);--color-accent-fg:#58a6ff;--color-accent-emphasis:#1f6feb;--color-danger-fg:#f85149}}.markdown-body{word-wrap:break-word;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;font-size:16px;line-height:1.5}.markdown-body:before{content:"";display:table}.markdown-body:after{clear:both;content:"";display:table}.markdown-body>:first-child{margin-top:0!important}.markdown-body>:last-child{margin-bottom:0!important}.markdown-body a:not([href]){color:inherit;text-decoration:none}.markdown-body .absent{color:var(--color-danger-fg)}.markdown-body .anchor{float:left;margin-left:-20px;padding-right:4px;line-height:1}.markdown-body .anchor:focus{outline:none}.markdown-body p,.markdown-body blockquote,.markdown-body ul,.markdown-body ol,.markdown-body dl,.markdown-body table,.markdown-body pre,.markdown-body details{margin-top:0;margin-bottom:16px}.markdown-body hr{height:.25em;background-color:var(--color-border-default);border:0;margin:24px 0;padding:0}.markdown-body blockquote{color:var(--color-fg-muted);border-left:.25em solid var(--color-border-default);padding:0 1em}.markdown-body blockquote>:first-child{margin-top:0}.markdown-body blockquote>:last-child{margin-bottom:0}.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{margin-top:24px;margin-bottom:16px;font-weight:600;line-height:1.25}.markdown-body h1 .octicon-link,.markdown-body h2 .octicon-link,.markdown-body h3 .octicon-link,.markdown-body h4 .octicon-link,.markdown-body h5 .octicon-link,.markdown-body h6 .octicon-link{color:var(--color-fg-default);vertical-align:middle;visibility:hidden}.markdown-body h1:hover .anchor,.markdown-body h2:hover .anchor,.markdown-body h3:hover .anchor,.markdown-body h4:hover .anchor,.markdown-body h5:hover .anchor,.markdown-body h6:hover .anchor{text-decoration:none}.markdown-body h1:hover .anchor .octicon-link,.markdown-body h2:hover .anchor .octicon-link,.markdown-body h3:hover .anchor .octicon-link,.markdown-body h4:hover .anchor .octicon-link,.markdown-body h5:hover .anchor .octicon-link,.markdown-body h6:hover .anchor .octicon-link{visibility:visible}.markdown-body h1 tt,.markdown-body h1 code,.markdown-body h2 tt,.markdown-body h2 code,.markdown-body h3 tt,.markdown-body h3 code,.markdown-body h4 tt,.markdown-body h4 code,.markdown-body h5 tt,.markdown-body h5 code,.markdown-body h6 tt,.markdown-body h6 code{font-size:inherit;padding:0 .2em}.markdown-body h1{border-bottom:1px solid var(--color-border-muted);padding-bottom:.3em;font-size:2em}.markdown-body h2{border-bottom:1px solid var(--color-border-muted);padding-bottom:.3em;font-size:1.5em}.markdown-body h3{font-size:1.25em}.markdown-body h4{font-size:1em}.markdown-body h5{font-size:.875em}.markdown-body h6{color:var(--color-fg-muted);font-size:.85em}.markdown-body summary h1,.markdown-body summary h2,.markdown-body summary h3,.markdown-body summary h4,.markdown-body summary h5,.markdown-body summary h6{display:inline-block}.markdown-body summary h1 .anchor,.markdown-body summary h2 .anchor,.markdown-body summary h3 .anchor,.markdown-body summary h4 .anchor,.markdown-body summary h5 .anchor,.markdown-body summary h6 .anchor{margin-left:-40px}.markdown-body summary h1,.markdown-body summary h2{border-bottom:0;padding-bottom:0}.markdown-body ul,.markdown-body ol{padding-left:2em}.markdown-body ul.no-list,.markdown-body ol.no-list{padding:0;list-style-type:none}.markdown-body ol[type="1"]{list-style-type:decimal}.markdown-body ol[type=a]{list-style-type:lower-alpha}.markdown-body ol[type=i]{list-style-type:lower-roman}.markdown-body div>ol:not([type]){list-style-type:decimal}.markdown-body ul ul,.markdown-body ul ol,.markdown-body ol ol,.markdown-body ol ul{margin-top:0;margin-bottom:0}.markdown-body li>p{margin-top:16px}.markdown-body li+li{margin-top:.25em}.markdown-body dl{padding:0}.markdown-body dl dt{margin-top:16px;padding:0;font-size:1em;font-style:italic;font-weight:600}.markdown-body dl dd{margin-bottom:16px;padding:0 16px}.markdown-body table{width:100%;width:-webkit-max-content;width:-webkit-max-content;width:max-content;max-width:100%;display:block;overflow:auto}.markdown-body table th{font-weight:600}.markdown-body table th,.markdown-body table td{border:1px solid var(--color-border-default);padding:6px 13px}.markdown-body table tr{background-color:var(--color-canvas-default);border-top:1px solid var(--color-border-muted)}.markdown-body table tr:nth-child(2n){background-color:var(--color-canvas-subtle)}.markdown-body table img{background-color:rgba(0,0,0,0)}.markdown-body img{max-width:100%;box-sizing:content-box;background-color:var(--color-canvas-default)}.markdown-body img[align=right]{padding-left:20px}.markdown-body img[align=left]{padding-right:20px}.markdown-body .emoji{max-width:none;vertical-align:text-top;background-color:rgba(0,0,0,0)}.markdown-body span.frame{display:block;overflow:hidden}.markdown-body span.frame>span{float:left;width:auto;border:1px solid var(--color-border-default);margin:13px 0 0;padding:7px;display:block;overflow:hidden}.markdown-body span.frame span img{float:left;display:block}.markdown-body span.frame span span{clear:both;color:var(--color-fg-default);padding:5px 0 0;display:block}.markdown-body span.align-center{clear:both;display:block;overflow:hidden}.markdown-body span.align-center>span{text-align:center;margin:13px auto 0;display:block;overflow:hidden}.markdown-body span.align-center span img{text-align:center;margin:0 auto}.markdown-body span.align-right{clear:both;display:block;overflow:hidden}.markdown-body span.align-right>span{text-align:right;margin:13px 0 0;display:block;overflow:hidden}.markdown-body span.align-right span img{text-align:right;margin:0}.markdown-body span.float-left{float:left;margin-right:13px;display:block;overflow:hidden}.markdown-body span.float-left span{margin:13px 0 0}.markdown-body span.float-right{float:right;margin-left:13px;display:block;overflow:hidden}.markdown-body span.float-right>span{text-align:right;margin:13px auto 0;display:block;overflow:hidden}.markdown-body code,.markdown-body tt{background-color:var(--color-neutral-muted);border-radius:6px;margin:0;padding:.2em .4em;font-size:85%}.markdown-body code br,.markdown-body tt br{display:none}.markdown-body del code{-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}.markdown-body samp{font-size:85%}.markdown-body pre{word-wrap:normal}.markdown-body pre code{font-size:100%}.markdown-body pre>code{word-break:normal;white-space:pre;background:0 0;border:0;margin:0;padding:0}.markdown-body .highlight{margin-bottom:16px}.markdown-body .highlight pre{word-break:normal;margin-bottom:0}.markdown-body .highlight pre,.markdown-body pre{background-color:var(--color-canvas-subtle);border-radius:6px;padding:16px;font-size:85%;line-height:1.45;overflow:auto}.markdown-body pre code,.markdown-body pre tt{max-width:auto;line-height:inherit;word-wrap:normal;background-color:rgba(0,0,0,0);border:0;margin:0;padding:0;display:inline;overflow:visible}.markdown-body .csv-data td,.markdown-body .csv-data th{text-align:left;white-space:nowrap;padding:5px;font-size:12px;line-height:1;overflow:hidden}.markdown-body .csv-data .blob-num{text-align:right;background:var(--color-canvas-default);border:0;padding:10px 8px 9px}.markdown-body .csv-data tr{border-top:0}.markdown-body .csv-data th{background:var(--color-canvas-subtle);border-top:0;font-weight:600}.markdown-body [data-footnote-ref]:before{content:"["}.markdown-body [data-footnote-ref]:after{content:"]"}.markdown-body .footnotes{color:var(--color-fg-muted);border-top:1px solid var(--color-border-default);font-size:12px}.markdown-body .footnotes ol{padding-left:16px}.markdown-body .footnotes li{position:relative}.markdown-body .footnotes li:target:before{pointer-events:none;content:"";border:2px solid var(--color-accent-emphasis);border-radius:6px;position:absolute;top:-8px;bottom:-8px;left:-24px;right:-8px}.markdown-body .footnotes li:target{color:var(--color-fg-default)}.markdown-body .footnotes .data-footnote-backref g-emoji{font-family:monospace}.markdown-body{background-color:var(--color-canvas-default);color:var(--color-fg-default)}.markdown-body a{color:var(--color-accent-fg);text-decoration:none}.markdown-body a:hover{text-decoration:underline}.markdown-body iframe{background-color:#fff;border:0;margin-bottom:16px}.markdown-body svg.octicon{fill:currentColor}.markdown-body .anchor>.octicon{display:inline}.markdown-body .highlight .token.keyword,.gfm-highlight .token.keyword{color:var(--color-prettylights-syntax-keyword)}.markdown-body .highlight .token.tag .token.class-name,.markdown-body .highlight .token.tag .token.script .token.punctuation,.gfm-highlight .token.tag .token.class-name,.gfm-highlight .token.tag .token.script .token.punctuation{color:var(--color-prettylights-syntax-storage-modifier-import)}.markdown-body .highlight .token.operator,.markdown-body .highlight .token.number,.markdown-body .highlight .token.boolean,.markdown-body .highlight .token.tag .token.punctuation,.markdown-body .highlight .token.tag .token.script .token.script-punctuation,.markdown-body .highlight .token.tag .token.attr-name,.gfm-highlight .token.operator,.gfm-highlight .token.number,.gfm-highlight .token.boolean,.gfm-highlight .token.tag .token.punctuation,.gfm-highlight .token.tag .token.script .token.script-punctuation,.gfm-highlight .token.tag .token.attr-name{color:var(--color-prettylights-syntax-constant)}.markdown-body .highlight .token.function,.gfm-highlight .token.function{color:var(--color-prettylights-syntax-entity)}.markdown-body .highlight .token.string,.gfm-highlight .token.string{color:var(--color-prettylights-syntax-string)}.markdown-body .highlight .token.comment,.gfm-highlight .token.comment{color:var(--color-prettylights-syntax-comment)}.markdown-body .highlight .token.class-name,.gfm-highlight .token.class-name{color:var(--color-prettylights-syntax-variable)}.markdown-body .highlight .token.regex,.gfm-highlight .token.regex{color:var(--color-prettylights-syntax-string)}.markdown-body .highlight .token.regex .regex-delimiter,.gfm-highlight .token.regex .regex-delimiter{color:var(--color-prettylights-syntax-constant)}.markdown-body .highlight .token.tag .token.tag,.markdown-body .highlight .token.property,.gfm-highlight .token.tag .token.tag,.gfm-highlight .token.property{color:var(--color-prettylights-syntax-entity-tag)}
+    </style>
+  </head>
+  <body>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+      <span class="theme-icon">🌙</span>
+    </button>
+    
+    <main data-light-theme="light" data-dark-theme="dark" class="markdown-body">
+      <h1>Git Cheat Sheet Overview</h1>
+<p>:octocat: git and git flow cheat sheet</p>
+<p><a href="/">🏠 Home</a><span> · </span><a href="https://www.trackawesomelist.com/arslanbilal/git-cheat-sheet/rss.xml">🔥 Feed</a><span> · </span><a href="https://trackawesomelist.us17.list-manage.com/subscribe?u=d2f0117aa829c83a63ec63c2f&id=36a103854c">📮 Subscribe</a><span> · </span><a href="https://github.com/sponsors/theowenyoung">❤️  Sponsor</a><span> · </span><a href="https://github.com/arslanbilal/git-cheat-sheet">😺 arslanbilal/git-cheat-sheet</a><span> · </span><span>⭐ 7.5K</span><span> · </span><span>🏷️ Development Environment</span></p>
+<p><span>[ </span><a href="/arslanbilal/git-cheat-sheet/">Daily</a><span> / </span><a href="/arslanbilal/git-cheat-sheet/week/">Weekly</a><span> / </span><span>Overview</span><span> ]</span></p>
+<h1 id="git-and-git-flow-cheat-sheet"><a class="anchor" aria-hidden="true" tabindex="-1" href="#git-and-git-flow-cheat-sheet"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Git and Git Flow Cheat Sheet</h1><p><a href="https://github.com/sindresorhus/awesome" rel="noopener noreferrer"><img src="https://awesome.re/badge.svg" alt="Awesome" /></a></p>
+<p>
+    <img alt="Git" src="https://github.com/arslanbilal/git-cheat-sheet/raw/main/./Img/git-logo.png" height="190" width="455" />
+</p>
+
+<hr />
+<h2 id="📖-about"><a class="anchor" aria-hidden="true" tabindex="-1" href="#📖-about"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>📖 About</h2><p>This comprehensive Git cheat sheet helps you master Git commands without memorizing everything. Whether you're a beginner or an experienced developer, this guide provides quick reference to essential Git operations.</p>
+<p><strong>Contributions Welcome!</strong> Feel free to:</p>
+<ul>
+<li>Fix grammar mistakes</li>
+<li>Add new commands</li>
+<li>Translate to your language</li>
+<li>Improve explanations</li>
+</ul>
+<hr />
+<h2 id="📋-table-of-contents"><a class="anchor" aria-hidden="true" tabindex="-1" href="#📋-table-of-contents"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>📋 Table of Contents</h2><ul>
+<li><a href="#-setup">🔧 Setup</a></li>
+<li><a href="#️-configuration-files">⚙️ Configuration Files</a></li>
+<li><a href="#-create-repository">🆕 Create Repository</a></li>
+<li><a href="#-local-changes">📝 Local Changes</a></li>
+<li><a href="#-search">🔍 Search</a></li>
+<li><a href="#-commit-history">📖 Commit History</a></li>
+<li><a href="#-move--rename">📁 Move / Rename</a></li>
+<li><a href="#-branches--tags">🌿 Branches &amp; Tags</a></li>
+<li><a href="#-update--publish">🔄 Update &amp; Publish</a></li>
+<li><a href="#-merge--rebase">🔀 Merge &amp; Rebase</a></li>
+<li><a href="#️-undo">↩️ Undo</a></li>
+<li><a href="#-git-flow">🌊 Git Flow</a></li>
+<li><a href="#-other-languages">🌍 Other Languages</a></li>
+</ul>
+<hr />
+<h2 id="🔧-setup"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🔧-setup"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🔧 Setup</h2><h3 id="view-configuration"><a class="anchor" aria-hidden="true" tabindex="-1" href="#view-configuration"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>View Configuration</h3><p><strong>Show current configuration:</strong></p>
+<pre><code>git config --list</code></pre><p><strong>Show repository configuration:</strong></p>
+<pre><code>git config --local --list</code></pre><p><strong>Show global configuration:</strong></p>
+<pre><code>git config --global --list</code></pre><p><strong>Show system configuration:</strong></p>
+<pre><code>git config --system --list</code></pre><h3 id="user-configuration"><a class="anchor" aria-hidden="true" tabindex="-1" href="#user-configuration"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>User Configuration</h3><p><strong>Set your name for version history:</strong></p>
+<pre><code>git config --global user.name "[firstname lastname]"</code></pre><p><strong>Set your email address:</strong></p>
+<pre><code>git config --global user.email "[valid-email]"</code></pre><h3 id="display--editor-settings"><a class="anchor" aria-hidden="true" tabindex="-1" href="#display--editor-settings"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Display &amp; Editor Settings</h3><p><strong>Enable automatic command line coloring:</strong></p>
+<pre><code>git config --global color.ui auto</code></pre><p><strong>Set global editor for commits:</strong></p>
+<pre><code>git config --global core.editor vi</code></pre><hr />
+<h2 id="⚙️-configuration-files"><a class="anchor" aria-hidden="true" tabindex="-1" href="#⚙️-configuration-files"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>⚙️ Configuration Files</h2><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Location</th>
+<th>Command Flag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Repository</strong></td>
+<td><code>&lt;repo&gt;/.git/config</code></td>
+<td><code>--local</code></td>
+</tr>
+<tr>
+<td><strong>User</strong></td>
+<td><code>~/.gitconfig</code></td>
+<td><code>--global</code></td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td><code>/etc/gitconfig</code></td>
+<td><code>--system</code></td>
+</tr>
+</tbody></table>
+<hr />
+<h2 id="🆕-create-repository"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🆕-create-repository"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🆕 Create Repository</h2><h3 id="clone-existing-repository"><a class="anchor" aria-hidden="true" tabindex="-1" href="#clone-existing-repository"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Clone Existing Repository</h3><p><strong>Via SSH:</strong></p>
+<pre><code>git clone ssh://user@domain.com/repo.git</code></pre><p><strong>Via HTTPS:</strong></p>
+<pre><code>git clone https://domain.com/user/repo.git</code></pre><h3 id="initialize-new-repository"><a class="anchor" aria-hidden="true" tabindex="-1" href="#initialize-new-repository"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Initialize New Repository</h3><p><strong>Create repository in current directory:</strong></p>
+<pre><code>git init</code></pre><p><strong>Create repository in specific directory:</strong></p>
+<pre><code>git init &lt;directory&gt;</code></pre><hr />
+<h2 id="📝-local-changes"><a class="anchor" aria-hidden="true" tabindex="-1" href="#📝-local-changes"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>📝 Local Changes</h2><h3 id="check-status--differences"><a class="anchor" aria-hidden="true" tabindex="-1" href="#check-status--differences"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Check Status &amp; Differences</h3><p><strong>View working directory status:</strong></p>
+<pre><code>git status</code></pre><p><strong>Show changes to tracked files:</strong></p>
+<pre><code>git diff</code></pre><p><strong>Show changes in specific file:</strong></p>
+<pre><code>git diff &lt;file&gt;</code></pre><h3 id="staging-changes"><a class="anchor" aria-hidden="true" tabindex="-1" href="#staging-changes"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Staging Changes</h3><p><strong>Add all current changes:</strong></p>
+<pre><code>git add .</code></pre><p><strong>Add specific files:</strong></p>
+<pre><code>git add &lt;filename1&gt; &lt;filename2&gt;</code></pre><p><strong>Interactively add parts of a file:</strong></p>
+<pre><code>git add -p &lt;file&gt;</code></pre><h3 id="committing-changes"><a class="anchor" aria-hidden="true" tabindex="-1" href="#committing-changes"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Committing Changes</h3><p><strong>Commit all tracked file changes:</strong></p>
+<pre><code>git commit -a</code></pre><p><strong>Commit staged changes:</strong></p>
+<pre><code>git commit</code></pre><p><strong>Commit with message:</strong></p>
+<pre><code>git commit -m 'message here'</code></pre><p><strong>Skip staging and commit with message:</strong></p>
+<pre><code>git commit -am 'message here'</code></pre><p><strong>Commit with specific date:</strong></p>
+<pre><code>git commit --date="`date --date='n day ago'`" -am "&lt;Commit Message Here&gt;"</code></pre><h3 id="modify-last-commit"><a class="anchor" aria-hidden="true" tabindex="-1" href="#modify-last-commit"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Modify Last Commit</h3><blockquote>
+<p>⚠️ <strong>Warning:</strong> Don't amend published commits!</p>
+</blockquote>
+<p><strong>Amend last commit:</strong></p>
+<pre><code>git commit -a --amend</code></pre><p><strong>Amend without changing commit message:</strong></p>
+<pre><code>git commit --amend --no-edit</code></pre><p><strong>Change committer date:</strong></p>
+<pre><code>GIT_COMMITTER_DATE="date" git commit --amend</code></pre><p><strong>Change author date:</strong></p>
+<pre><code>git commit --amend --date="date"</code></pre><h3 id="stashing-changes"><a class="anchor" aria-hidden="true" tabindex="-1" href="#stashing-changes"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Stashing Changes</h3><p><strong>Save current changes temporarily:</strong></p>
+<pre><code>git stash</code></pre><p><strong>Apply last stashed changes:</strong></p>
+<pre><code>git stash apply</code></pre><p><strong>Apply specific stash:</strong></p>
+<pre><code>git stash apply stash@{stash_number}</code></pre><blockquote>
+<p>Use <code>git stash list</code> to see available stashes</p>
+</blockquote>
+<p><strong>Remove last stash:</strong></p>
+<pre><code>git stash drop</code></pre><p><strong>Move uncommitted changes to another branch:</strong></p>
+<pre><code>git stash
+git checkout branch2
+git stash pop</code></pre><hr />
+<h2 id="🔍-search"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🔍-search"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🔍 Search</h2><h3 id="text-search"><a class="anchor" aria-hidden="true" tabindex="-1" href="#text-search"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Text Search</h3><p><strong>Search for text in all files:</strong></p>
+<pre><code>git grep "Hello"</code></pre><p><strong>Search in specific version:</strong></p>
+<pre><code>git grep "Hello" v2.5</code></pre><h3 id="commit-search"><a class="anchor" aria-hidden="true" tabindex="-1" href="#commit-search"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Commit Search</h3><p><strong>Find commits that introduced specific keyword:</strong></p>
+<pre><code>git log -S 'keyword'</code></pre><p><strong>Search with regular expression:</strong></p>
+<pre><code>git log -S 'keyword' --pickaxe-regex</code></pre><hr />
+<h2 id="📖-commit-history"><a class="anchor" aria-hidden="true" tabindex="-1" href="#📖-commit-history"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>📖 Commit History</h2><h3 id="basic-history"><a class="anchor" aria-hidden="true" tabindex="-1" href="#basic-history"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Basic History</h3><p><strong>Show all commits (detailed):</strong></p>
+<pre><code>git log</code></pre><p><strong>Show commits (one line each):</strong></p>
+<pre><code>git log --oneline</code></pre><p><strong>Show commits by specific author:</strong></p>
+<pre><code>git log --author="username"</code></pre><p><strong>Show changes for specific file:</strong></p>
+<pre><code>git log -p &lt;file&gt;</code></pre><h3 id="advanced-history"><a class="anchor" aria-hidden="true" tabindex="-1" href="#advanced-history"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Advanced History</h3><p><strong>Compare branches:</strong></p>
+<pre><code>git log --oneline &lt;origin/master&gt;...&lt;remote/master&gt; --left-right</code></pre><p><strong>Show who changed what and when:</strong></p>
+<pre><code>git blame &lt;file&gt;</code></pre><h3 id="reference-logs"><a class="anchor" aria-hidden="true" tabindex="-1" href="#reference-logs"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Reference Logs</h3><p><strong>Show reference log:</strong></p>
+<pre><code>git reflog show</code></pre><p><strong>Delete reference log:</strong></p>
+<pre><code>git reflog delete HEAD@{1}</code></pre><hr />
+<h2 id="📁-move--rename"><a class="anchor" aria-hidden="true" tabindex="-1" href="#📁-move--rename"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>📁 Move / Rename</h2><p><strong>Rename a file:</strong></p>
+<pre><code>git mv Index.txt Index.html</code></pre><hr />
+<h2 id="🌿-branches--tags"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🌿-branches--tags"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🌿 Branches &amp; Tags</h2><h3 id="list-branches"><a class="anchor" aria-hidden="true" tabindex="-1" href="#list-branches"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>List Branches</h3><p><strong>List local branches:</strong></p>
+<pre><code>git branch</code></pre><p><strong>List all branches (local + remote):</strong></p>
+<pre><code>git branch -a</code></pre><p><strong>List remote branches:</strong></p>
+<pre><code>git branch -r</code></pre><p><strong>List merged branches:</strong></p>
+<pre><code>git branch --merged</code></pre><h3 id="switch--create-branches"><a class="anchor" aria-hidden="true" tabindex="-1" href="#switch--create-branches"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Switch &amp; Create Branches</h3><p><strong>Switch to existing branch:</strong></p>
+<pre><code>git checkout &lt;branch&gt;</code></pre><p><strong>Create and switch to new branch:</strong></p>
+<pre><code>git checkout -b &lt;branch&gt;</code></pre><p><strong>Switch to previous branch:</strong></p>
+<pre><code>git checkout -</code></pre><p><strong>Create branch from existing branch:</strong></p>
+<pre><code>git checkout -b &lt;new_branch&gt; &lt;existing_branch&gt;</code></pre><p><strong>Create branch from specific commit:</strong></p>
+<pre><code>git checkout &lt;commit-hash&gt; -b &lt;new_branch_name&gt;</code></pre><p><strong>Create branch without switching:</strong></p>
+<pre><code>git branch &lt;new-branch&gt;</code></pre><p><strong>Create tracking branch:</strong></p>
+<pre><code>git branch --track &lt;new-branch&gt; &lt;remote-branch&gt;</code></pre><h3 id="branch-operations"><a class="anchor" aria-hidden="true" tabindex="-1" href="#branch-operations"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Branch Operations</h3><p><strong>Checkout single file from different branch:</strong></p>
+<pre><code>git checkout &lt;branch&gt; -- &lt;filename&gt;</code></pre><p><strong>Apply specific commit from another branch:</strong></p>
+<pre><code>git cherry-pick &lt;commit hash&gt;</code></pre><p><strong>Rename current branch:</strong></p>
+<pre><code>git branch -m &lt;new_branch_name&gt;</code></pre><p><strong>Delete local branch:</strong></p>
+<pre><code>git branch -d &lt;branch&gt;</code></pre><p><strong>Force delete local branch:</strong></p>
+<pre><code>git branch -D &lt;branch&gt;</code></pre><blockquote>
+<p>⚠️ <strong>Warning:</strong> You will lose unmerged changes!</p>
+</blockquote>
+<h3 id="tags"><a class="anchor" aria-hidden="true" tabindex="-1" href="#tags"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Tags</h3><p><strong>Create tag at HEAD:</strong></p>
+<pre><code>git tag &lt;tag-name&gt;</code></pre><p><strong>Create annotated tag:</strong></p>
+<pre><code>git tag -a &lt;tag-name&gt;</code></pre><p><strong>Create tag with message:</strong></p>
+<pre><code>git tag &lt;tag-name&gt; -am 'message here'</code></pre><p><strong>List all tags:</strong></p>
+<pre><code>git tag</code></pre><p><strong>List tags with messages:</strong></p>
+<pre><code>git tag -n</code></pre><hr />
+<h2 id="🔄-update--publish"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🔄-update--publish"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🔄 Update &amp; Publish</h2><h3 id="remote-management"><a class="anchor" aria-hidden="true" tabindex="-1" href="#remote-management"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Remote Management</h3><p><strong>List configured remotes:</strong></p>
+<pre><code>git remote -v</code></pre><p><strong>Show remote information:</strong></p>
+<pre><code>git remote show &lt;remote&gt;</code></pre><p><strong>Add new remote:</strong></p>
+<pre><code>git remote add &lt;remote&gt; &lt;url&gt;</code></pre><p><strong>Rename remote:</strong></p>
+<pre><code>git remote rename &lt;remote&gt; &lt;new_remote&gt;</code></pre><p><strong>Remove remote:</strong></p>
+<pre><code>git remote rm &lt;remote&gt;</code></pre><blockquote>
+<p>ℹ️ <strong>Note:</strong> This only removes the remote reference locally, not the remote repository itself.</p>
+</blockquote>
+<h3 id="fetch--pull"><a class="anchor" aria-hidden="true" tabindex="-1" href="#fetch--pull"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Fetch &amp; Pull</h3><p><strong>Download changes without merging:</strong></p>
+<pre><code>git fetch &lt;remote&gt;</code></pre><p><strong>Download and merge changes:</strong></p>
+<pre><code>git pull &lt;remote&gt; &lt;branch&gt;</code></pre><p><strong>Get changes from main branch:</strong></p>
+<pre><code>git pull origin master</code></pre><p><strong>Pull with rebase:</strong></p>
+<pre><code>git pull --rebase &lt;remote&gt; &lt;branch&gt;</code></pre><h3 id="push--publish"><a class="anchor" aria-hidden="true" tabindex="-1" href="#push--publish"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Push &amp; Publish</h3><p><strong>Publish local changes:</strong></p>
+<pre><code>git push &lt;remote&gt; &lt;branch&gt;</code></pre><p><strong>Delete remote branch:</strong></p>
+<pre><code># Git v1.7.0+
+git push &lt;remote&gt; --delete &lt;branch&gt;
+
+# Git v1.5.0+
+git push &lt;remote&gt; :&lt;branch&gt;</code></pre><p><strong>Publish tags:</strong></p>
+<pre><code>git push --tags</code></pre><hr />
+<h2 id="🔀-merge--rebase"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🔀-merge--rebase"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🔀 Merge &amp; Rebase</h2><h3 id="merge-operations"><a class="anchor" aria-hidden="true" tabindex="-1" href="#merge-operations"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Merge Operations</h3><p><strong>Merge branch into current HEAD:</strong></p>
+<pre><code>git merge &lt;branch&gt;</code></pre><p><strong>Configure merge tool globally:</strong></p>
+<pre><code>git config --global merge.tool meld</code></pre><p><strong>Use configured merge tool:</strong></p>
+<pre><code>git mergetool</code></pre><h3 id="rebase-operations"><a class="anchor" aria-hidden="true" tabindex="-1" href="#rebase-operations"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Rebase Operations</h3><blockquote>
+<p>⚠️ <strong>Warning:</strong> Don't rebase published commits!</p>
+</blockquote>
+<p><strong>Rebase current HEAD onto branch:</strong></p>
+<pre><code>git rebase &lt;branch&gt;</code></pre><p><strong>Abort rebase:</strong></p>
+<pre><code>git rebase --abort</code></pre><p><strong>Continue rebase after resolving conflicts:</strong></p>
+<pre><code>git rebase --continue</code></pre><h3 id="conflict-resolution"><a class="anchor" aria-hidden="true" tabindex="-1" href="#conflict-resolution"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Conflict Resolution</h3><p><strong>Mark file as resolved:</strong></p>
+<pre><code>git add &lt;resolved-file&gt;</code></pre><p><strong>Remove resolved file:</strong></p>
+<pre><code>git rm &lt;resolved-file&gt;</code></pre><h3 id="squashing-commits"><a class="anchor" aria-hidden="true" tabindex="-1" href="#squashing-commits"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Squashing Commits</h3><p><strong>Interactive rebase for squashing:</strong></p>
+<pre><code>git rebase -i &lt;commit-just-before-first&gt;</code></pre><p><strong>Example squash configuration:</strong></p>
+<div class="highlight"><pre># Before
+pick &lt;commit_id&gt;
+pick &lt;commit_id2&gt;
+pick &lt;commit_id3&gt;
+
+# After (squash commit_id2 and commit_id3 into commit_id)
+pick &lt;commit_id&gt;
+squash &lt;commit_id2&gt;
+squash &lt;commit_id3&gt;</pre></div><hr />
+<h2 id="↩️-undo"><a class="anchor" aria-hidden="true" tabindex="-1" href="#↩️-undo"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>↩️ Undo</h2><h3 id="discard-changes"><a class="anchor" aria-hidden="true" tabindex="-1" href="#discard-changes"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Discard Changes</h3><p><strong>Discard all local changes:</strong></p>
+<pre><code>git reset --hard HEAD</code></pre><p><strong>Unstage all files:</strong></p>
+<pre><code>git reset HEAD</code></pre><p><strong>Discard changes in specific file:</strong></p>
+<pre><code>git checkout HEAD &lt;file&gt;</code></pre><h3 id="reset-operations"><a class="anchor" aria-hidden="true" tabindex="-1" href="#reset-operations"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Reset Operations</h3><p><strong>Reset to previous commit (discard all changes):</strong></p>
+<pre><code>git reset --hard &lt;commit&gt;</code></pre><p><strong>Reset to remote branch state:</strong></p>
+<pre><code>git reset --hard &lt;remote/branch&gt;
+# Example: git reset --hard upstream/master</code></pre><p><strong>Reset preserving changes as unstaged:</strong></p>
+<pre><code>git reset &lt;commit&gt;</code></pre><p><strong>Reset preserving uncommitted local changes:</strong></p>
+<pre><code>git reset --keep &lt;commit&gt;</code></pre><h3 id="revert-commits"><a class="anchor" aria-hidden="true" tabindex="-1" href="#revert-commits"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Revert Commits</h3><p><strong>Revert commit (create new commit with opposite changes):</strong></p>
+<pre><code>git revert &lt;commit&gt;</code></pre><h3 id="clean-ignored-files"><a class="anchor" aria-hidden="true" tabindex="-1" href="#clean-ignored-files"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>Clean Ignored Files</h3><p><strong>Remove accidentally committed files that should be ignored:</strong></p>
+<pre><code>git rm -r --cached .
+git add .
+git commit -m "remove ignored files"</code></pre><hr />
+<h2 id="🌊-git-flow"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🌊-git-flow"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🌊 Git Flow</h2><p><strong>Improved Git-flow:</strong> <a href="https://github.com/petervanderdoes/gitflow-avh" rel="noopener noreferrer">git-flow-avh (⭐5.4k)</a></p>
+<h3 id="📋-table-of-contents-1"><a class="anchor" aria-hidden="true" tabindex="-1" href="#📋-table-of-contents-1"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>📋 Table of Contents</h3><ul>
+<li><a href="#-setup-1">🔧 Setup</a></li>
+<li><a href="#-getting-started">🚀 Getting Started</a></li>
+<li><a href="#-features">✨ Features</a></li>
+<li><a href="#-make-a-release">🎁 Make a Release</a></li>
+<li><a href="#-hotfixes">🔥 Hotfixes</a></li>
+<li><a href="#-commands-overview">📊 Commands Overview</a></li>
+</ul>
+<hr />
+<h3 id="🔧-setup-1"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🔧-setup-1"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🔧 Setup</h3><blockquote>
+<p><strong>Prerequisite:</strong> Working Git installation required. Git-flow works on macOS, Linux, and Windows.</p>
+</blockquote>
+<p><strong>macOS (Homebrew):</strong></p>
+<pre><code>brew install git-flow-avh</code></pre><p><strong>macOS (MacPorts):</strong></p>
+<pre><code>port install git-flow</code></pre><p><strong>Linux (Debian-based):</strong></p>
+<pre><code>sudo apt-get install git-flow</code></pre><p><strong>Windows (Cygwin):</strong></p>
+<blockquote>
+<p>Requires wget and util-linux</p>
+</blockquote>
+<pre><code>wget -q -O - --no-check-certificate https://raw.githubusercontent.com/petervanderdoes/gitflow/develop/contrib/gitflow-installer.sh install &lt;state&gt; | bash</code></pre><hr />
+<h3 id="🚀-getting-started"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🚀-getting-started"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🚀 Getting Started</h3><p>Git-flow needs initialization to customize your project setup.</p>
+<p><strong>Initialize (interactive):</strong></p>
+<pre><code>git flow init</code></pre><blockquote>
+<p>You'll answer questions about branch naming conventions. Default values are recommended.</p>
+</blockquote>
+<p><strong>Initialize (use defaults):</strong></p>
+<pre><code>git flow init -d</code></pre><hr />
+<h3 id="✨-features"><a class="anchor" aria-hidden="true" tabindex="-1" href="#✨-features"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>✨ Features</h3><p>Features are for developing new functionality for upcoming releases. They typically exist only in developer repositories.</p>
+<p><strong>Start new feature:</strong></p>
+<pre><code>git flow feature start MYFEATURE</code></pre><blockquote>
+<p>Creates feature branch based on 'develop' and switches to it</p>
+</blockquote>
+<p><strong>Finish feature:</strong></p>
+<pre><code>git flow feature finish MYFEATURE</code></pre><blockquote>
+<p>This will:</p>
+<ol>
+<li>Merge MYFEATURE into 'develop'</li>
+<li>Remove the feature branch</li>
+<li>Switch back to 'develop'</li>
+</ol>
+</blockquote>
+<p><strong>Publish feature (for collaboration):</strong></p>
+<pre><code>git flow feature publish MYFEATURE</code></pre><p><strong>Get published feature:</strong></p>
+<pre><code>git flow feature pull origin MYFEATURE</code></pre><p><strong>Track origin feature:</strong></p>
+<pre><code>git flow feature track MYFEATURE</code></pre><hr />
+<h3 id="🎁-make-a-release"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🎁-make-a-release"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🎁 Make a Release</h3><p>Releases support preparation of new production releases, allowing minor bug fixes and preparing meta-data.</p>
+<p><strong>Start release:</strong></p>
+<pre><code>git flow release start RELEASE [BASE]</code></pre><blockquote>
+<p>Creates release branch from 'develop'. Optionally specify [BASE] commit SHA-1.</p>
+</blockquote>
+<p><strong>Publish release:</strong></p>
+<pre><code>git flow release publish RELEASE</code></pre><p><strong>Track remote release:</strong></p>
+<pre><code>git flow release track RELEASE</code></pre><p><strong>Finish release:</strong></p>
+<pre><code>git flow release finish RELEASE</code></pre><blockquote>
+<p>This will:</p>
+<ol>
+<li>Merge release branch into 'master'</li>
+<li>Tag the release</li>
+<li>Back-merge release into 'develop'</li>
+<li>Remove release branch</li>
+</ol>
+</blockquote>
+<blockquote>
+<p>💡 <strong>Don't forget:</strong> Push your tags with <code>git push --tags</code></p>
+</blockquote>
+<hr />
+<h3 id="🔥-hotfixes"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🔥-hotfixes"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🔥 Hotfixes</h3><p>Hotfixes address critical issues in live production versions. They branch off from the corresponding tag on master.</p>
+<p><strong>Start hotfix:</strong></p>
+<pre><code>git flow hotfix start VERSION [BASENAME]</code></pre><p><strong>Finish hotfix:</strong></p>
+<pre><code>git flow hotfix finish VERSION</code></pre><blockquote>
+<p>Merges back into both 'develop' and 'master', and tags the master merge</p>
+</blockquote>
+<hr />
+<h3 id="📊-commands-overview"><a class="anchor" aria-hidden="true" tabindex="-1" href="#📊-commands-overview"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>📊 Commands Overview</h3><p>
+    <img alt="Git Flow Commands" src="https://github.com/arslanbilal/git-cheat-sheet/raw/main/./Img/git-flow-commands.png" height="270" width="460" />
+</p>
+
+<h3 id="🌊-git-flow-schema"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🌊-git-flow-schema"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🌊 Git Flow Schema</h3><p>
+    <img alt="Git Flow Schema" src="https://github.com/arslanbilal/git-cheat-sheet/raw/main/./Img/git-flow-commands-without-flow.png" />
+</p>
+
+<hr />
+<h2 id="🌍-other-languages"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🌍-other-languages"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🌍 Other Languages</h2><p>This cheat sheet is available in multiple languages:</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>🇸🇦 Arabic</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-ar.md" rel="noopener noreferrer">git-cheat-sheet-ar.md</a></td>
+</tr>
+<tr>
+<td>🇧🇩 Bengali</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-bn.md" rel="noopener noreferrer">git-cheat-sheet-bn.md</a></td>
+</tr>
+<tr>
+<td>🇧🇷 Brazilian Portuguese</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-pt_BR.md" rel="noopener noreferrer">git-cheat-sheet-pt_BR.md</a></td>
+</tr>
+<tr>
+<td>🇨🇳 Chinese</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-zh.md" rel="noopener noreferrer">git-cheat-sheet-zh.md</a></td>
+</tr>
+<tr>
+<td>🇩🇪 German</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-de.md" rel="noopener noreferrer">git-cheat-sheet-de.md</a></td>
+</tr>
+<tr>
+<td>🇬🇷 Greek</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-el.md" rel="noopener noreferrer">git-cheat-sheet-el.md</a></td>
+</tr>
+<tr>
+<td>🇮🇳 Hindi</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-hi.md" rel="noopener noreferrer">git-cheat-sheet-hi.md</a></td>
+</tr>
+<tr>
+<td>🇰🇷 Korean</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-ko.md" rel="noopener noreferrer">git-cheat-sheet-ko.md</a></td>
+</tr>
+<tr>
+<td>🇵🇱 Polish</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-pl.md" rel="noopener noreferrer">git-cheat-sheet-pl.md</a></td>
+</tr>
+<tr>
+<td>🇪🇸 Spanish</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-es.md" rel="noopener noreferrer">git-cheat-sheet-es.md</a></td>
+</tr>
+<tr>
+<td>🇹🇷 Turkish</td>
+<td><a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/./other-sheets/git-cheat-sheet-tr.md" rel="noopener noreferrer">git-cheat-sheet-tr.md</a></td>
+</tr>
+</tbody></table>
+<hr />
+<h2 id="🤝-contributing"><a class="anchor" aria-hidden="true" tabindex="-1" href="#🤝-contributing"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>🤝 Contributing</h2><p>We welcome contributions! You can:</p>
+<ul>
+<li>🐛 Report bugs or typos</li>
+<li>✨ Add new Git commands</li>
+<li>🌍 Translate to new languages</li>
+<li>💡 Improve explanations</li>
+<li>📝 Enhance formatting</li>
+</ul>
+<p><strong>How to contribute:</strong></p>
+<ol>
+<li>Fork this repository</li>
+<li>Create your feature branch (<code>git checkout -b feature/AmazingFeature</code>)</li>
+<li>Commit your changes (<code>git commit -m 'Add some AmazingFeature'</code>)</li>
+<li>Push to the branch (<code>git push origin feature/AmazingFeature</code>)</li>
+<li>Open a Pull Request</li>
+</ol>
+<hr />
+<h2 id="📄-license"><a class="anchor" aria-hidden="true" tabindex="-1" href="#📄-license"><svg class="octicon octicon-link" viewbox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a>📄 License</h2><p>This project is open source and available under the <a href="https://github.com/arslanbilal/git-cheat-sheet/blob/main/README.md/LICENSE" rel="noopener noreferrer">MIT License</a>.</p>
+<hr />
+<p>
+    <b>⭐ Star this repository if you found it helpful!</b>
+</p>
+
+
+    </main>
+    
+    <script>
+      (function() {
+        const toggle = document.getElementById('theme-toggle');
+        const icon = toggle.querySelector('.theme-icon');
+        const html = document.documentElement;
+        const main = document.querySelector('main');
+        
+        // Get saved theme or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        
+        function setTheme(theme) {
+          const colorMode = theme === 'dark' ? 'dark' : 'light';
+          
+          html.setAttribute('data-theme', theme);
+          html.setAttribute('data-color-mode', colorMode);
+          main.setAttribute('data-color-mode', colorMode);
+          
+          // Force background colors
+          if (theme === 'dark') {
+            html.style.backgroundColor = '#0d1117';
+            document.body.style.backgroundColor = '#0d1117';
+          } else {
+            html.style.backgroundColor = '#ffffff';
+            document.body.style.backgroundColor = '#ffffff';
+          }
+          
+          icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+          localStorage.setItem('theme', theme);
+        }
+        
+        // Set initial theme
+        setTheme(currentTheme);
+        
+        // Toggle theme on button click
+        toggle.addEventListener('click', () => {
+          const current = localStorage.getItem('theme') || 'light';
+          const next = current === 'light' ? 'dark' : 'light';
+          setTheme(next);
+        });
+      })();
+    </script>
+  </body>
+</html>
